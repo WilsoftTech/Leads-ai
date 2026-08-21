@@ -1,0 +1,31 @@
+import {
+  AISalesExecutionBrief,
+  PitchArtifact,
+  CallPreparationArtifact,
+  MeetingPreparationArtifact,
+  ObjectionAnalysisArtifact,
+  FollowUpDraftArtifact,
+  MeetingNotesAnalysisArtifact,
+  SalesExecutionRecord,
+  SalesExecutionArtifactType,
+  PitchFormat,
+  ObjectionCategory,
+  DiscoveryCategory,
+  DiscoveryQuestionItem,
+} from '../server/ai/salesSchema';
+
+export type {
+  AISalesExecutionBrief,
+  PitchArtifact,
+  CallPreparationArtifact,
+  MeetingPreparationArtifact,
+  ObjectionAnalysisArtifact,
+  FollowUpDraftArtifact,
+  MeetingNotesAnalysisArtifact,
+  SalesExecutionRecord,
+  SalesExecutionArtifactType,
+  PitchFormat,
+  ObjectionCategory,
+  DiscoveryCategory,
+  DiscoveryQuestionItem,
+};

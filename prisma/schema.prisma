@@ -1,0 +1,513 @@
+// Prisma Schema for Boona Sales AI
+// Phase 1 Foundation Schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  SALES_REP
+  SALES_MANAGER
+  ADMIN
+}
+
+enum DecisionRole {
+  DECISION_MAKER
+  INFLUENCER
+  GATEKEEPER
+}
+
+enum LeadSource {
+  MANUAL_IMPORT
+  FIELD_SCOUT
+  CSV_IMPORT
+  INBOUND
+  REFERRAL
+}
+
+enum LeadStatus {
+  NEW
+  QUALIFIED
+  CONTACTED
+  RESPONDED
+  UNQUALIFIED
+}
+
+enum Temperature {
+  HOT
+  HIGH
+  MEDIUM
+  LOW
+}
+
+enum Priority {
+  URGENT
+  HIGH
+  NORMAL
+  LOW
+}
+
+enum TaskStatus {
+  PENDING
+  COMPLETED
+  CANCELLED
+}
+
+enum Stage {
+  QUALIFIED
+  CONTACTED
+  RESPONDED
+  MEETING
+  PROPOSAL
+  NEGOTIATION
+  WON
+  LOST
+  RENEWAL
+}
+
+enum PropStatus {
+  DRAFT
+  SENT
+  ACCEPTED
+  REJECTED
+  EXPIRED
+}
+
+enum ActivityType {
+  PHONE_CALL
+  WHATSAPP_MESSAGE
+  IN_PERSON_MEETING
+  EMAIL
+  STATION_VISIT
+  NOTE
+}
+
+enum CampaignStatus {
+  SCHEDULED
+  ON_AIR
+  COMPLETED
+  CANCELLED
+}
+
+// ---------------------------------------------------------
+// 1. User & Authentication Foundation
+// ---------------------------------------------------------
+model User {
+  id              String       @id @default(cuid())
+  email           String       @unique
+  name            String
+  role            Role         @default(SALES_REP)
+  passwordHash    String
+  phone           String?
+  monthlyQuotaUGX BigInt       @default(0)
+  isActive        Boolean      @default(true)
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+
+  // Relations for future phases
+  leads           Lead[]       @relation("AssignedUserLeads")
+  activities      Activity[]   @relation("UserActivities")
+  followUps       FollowUp[]   @relation("UserFollowUps")
+  opportunities   Opportunity[] @relation("AssignedUserOpportunities")
+  proposals       Proposal[]   @relation("UserProposals")
+  auditLogs       AuditLog[]   @relation("UserAuditLogs")
+
+  @@map("users")
+}
+
+// ---------------------------------------------------------
+// 2. Audit Log & Security Trail
+// ---------------------------------------------------------
+model AuditLog {
+  id            String   @id @default(cuid())
+  userId        String?
+  user          User?    @relation("UserAuditLogs", fields: [userId], references: [id], onDelete: SetNull)
+  entityType    String   // USER, LEAD, OPPORTUNITY, PROPOSAL, SCORE, AUTH
+  entityId      String
+  action        String   // LOGIN, LOGOUT, CREATE, UPDATE, STAGE_CHANGE, OVERRIDE, ARCHIVE
+  previousState Json?
+  newState      Json?
+  ipAddress     String?
+  createdAt     DateTime @default(now())
+
+  @@index([entityType, entityId])
+  @@index([userId])
+  @@index([createdAt])
+  @@map("audit_logs")
+}
+
+// ---------------------------------------------------------
+// 3. Core Relational Entities Foundation (Phase 0/1 Model)
+// ---------------------------------------------------------
+model Company {
+  id                 String    @id @default(cuid())
+  name               String    @db.VarChar(255)
+  normalizedName     String
+  industry           String
+  website            String?
+  headquarters       String?
+  annualBudgetEstUGX BigInt?
+  isArchived         Boolean   @default(false)
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  contacts           Contact[]
+  leads              Lead[]
+
+  @@index([normalizedName])
+  @@index([industry])
+  @@map("companies")
+}
+
+model Contact {
+  id                String       @id @default(cuid())
+  companyId         String?
+  company           Company?     @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  name              String
+  jobTitle          String?
+  phone             String
+  normalizedPhone   String
+  email             String?
+  whatsapp          String?
+  decisionRole      DecisionRole @default(DECISION_MAKER)
+  preferredLanguage String?      @default("English")
+  isArchived        Boolean      @default(false)
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+
+  @@index([phone])
+  @@index([normalizedPhone])
+  @@map("contacts")
+}
+
+model Lead {
+  id                     String       @id @default(cuid())
+  companyId              String?
+  company                Company?     @relation(fields: [companyId], references: [id], onDelete: SetNull)
+  companyName            String
+  contactName            String?
+  contactTitle           String?
+  phone                  String?
+  email                  String?
+  location               String?
+  district               String
+  region                 String       @default("Western Uganda")
+  industry               String
+  website                String?
+  source                 LeadSource   @default(MANUAL_IMPORT)
+  status                 LeadStatus   @default(NEW)
+  temperature            Temperature  @default(MEDIUM)
+  currentScore           Int          @default(0)
+  isManualScore          Boolean      @default(false)
+  manualScoreReason      String?
+  westernUgandaRelevance String?
+  estimatedOpportunityUGX BigInt?
+  assignedUserId         String?
+  assignedUser           User?        @relation("AssignedUserLeads", fields: [assignedUserId], references: [id], onDelete: SetNull)
+  lastContactedAt        DateTime?
+  nextFollowUpAt         DateTime?
+  notes                  String?      @db.Text
+  isArchived             Boolean      @default(false)
+  createdAt              DateTime     @default(now())
+  updatedAt              DateTime     @updatedAt
+
+  scores                 LeadScore[]
+  researchSnapshots      LeadResearch[]
+  activities             Activity[]
+  followUps              FollowUp[]
+  opportunities          Opportunity[]
+  proposals              Proposal[]
+
+  @@index([district])
+  @@index([industry])
+  @@index([status])
+  @@index([temperature])
+  @@index([currentScore])
+  @@index([createdAt])
+  @@map("leads")
+}
+
+model LeadScore {
+  id                    String   @id @default(cuid())
+  leadId                String
+  lead                  Lead     @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  totalScore            Int
+  marketFit             Int
+  advertisingNeed       Int
+  westernUgandaRelevance Int
+  companyPotential      Int
+  growthSignals         Int
+  marketingActivity     Int
+  contactAvailability   Int
+  confidence            Float
+  evidence              Json
+  calculatedBy          String   @default("SYSTEM_ENGINE")
+  createdAt             DateTime @default(now())
+
+  @@index([leadId])
+  @@map("lead_scores")
+}
+
+model LeadResearch {
+  id                   String   @id @default(cuid())
+  leadId               String
+  lead                 Lead     @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  providerName         String
+  businessSummary      String   @db.Text
+  targetAudience       String
+  offerings            Json
+  advertisingTriggers  Json
+  recommendedAngle     String   @db.Text
+  rawPrompt            String?  @db.Text
+  rawResponse          String?  @db.Text
+  createdAt            DateTime @default(now())
+
+  @@index([leadId])
+  @@map("lead_research")
+}
+
+model Opportunity {
+  id                String       @id @default(cuid())
+  leadId            String
+  lead              Lead         @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  companyName       String?
+  productService    String       @default("SPOT_CAMPAIGN")
+  title             String
+  stage             Stage        @default(QUALIFIED)
+  amountUGX         BigInt       @default(0)
+  probability       Int          @default(20)
+  currency          String       @default("UGX")
+  expectedCloseDate DateTime?
+  closedAt          DateTime?
+  lossReason        String?
+  lossNotes         String?      @db.Text
+  notes             String?      @db.Text
+  assignedUserId    String?
+  assignedUser      User?        @relation("AssignedUserOpportunities", fields: [assignedUserId], references: [id], onDelete: SetNull)
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+
+  activities        Activity[]
+  campaigns         Campaign[]
+  proposals         Proposal[]
+
+  @@index([stage])
+  @@index([leadId])
+  @@index([assignedUserId])
+  @@index([createdAt])
+  @@map("opportunities")
+}
+
+model Campaign {
+  id               String         @id @default(cuid())
+  opportunityId    String
+  opportunity      Opportunity    @relation(fields: [opportunityId], references: [id], onDelete: Cascade)
+  campaignName     String
+  packageType      String
+  totalSpots       Int            @default(0)
+  startDate        DateTime
+  endDate          DateTime
+  status           CampaignStatus @default(SCHEDULED)
+  contractValueUGX BigInt
+
+  @@index([opportunityId])
+  @@map("campaigns")
+}
+
+model Activity {
+  id            String       @id @default(cuid())
+  leadId        String?
+  lead          Lead?        @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  opportunityId String?
+  opportunity   Opportunity? @relation(fields: [opportunityId], references: [id], onDelete: SetNull)
+  userId        String
+  user          User         @relation("UserActivities", fields: [userId], references: [id], onDelete: Cascade)
+  type          ActivityType
+  subject       String
+  description   String?      @db.Text
+  outcome       String?
+  performedAt   DateTime     @default(now())
+  createdAt     DateTime     @default(now())
+
+  @@index([leadId])
+  @@index([opportunityId])
+  @@index([userId])
+  @@map("activities")
+}
+
+model FollowUp {
+  id          String     @id @default(cuid())
+  leadId      String
+  lead        Lead       @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  userId      String
+  user        User       @relation("UserFollowUps", fields: [userId], references: [id], onDelete: Cascade)
+  title       String
+  dueAt       DateTime
+  priority    Priority   @default(NORMAL)
+  status      TaskStatus @default(PENDING)
+  completedAt DateTime?
+
+  @@index([leadId])
+  @@index([userId])
+  @@index([dueAt])
+  @@map("follow_ups")
+}
+
+model Proposal {
+  id                 String      @id @default(cuid())
+  leadId             String
+  lead               Lead        @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  opportunityId      String?
+  opportunity        Opportunity? @relation(fields: [opportunityId], references: [id], onDelete: SetNull)
+  proposalNumber     String      @unique
+  grossAmountUGX     BigInt
+  discountPercentage Float       @default(0.0)
+  netAmountUGX       BigInt
+  vatUGX             BigInt      @default(0)
+  totalAmountUGX     BigInt
+  lineItems          Json
+  termsAndConditions String?     @db.Text
+  status             PropStatus  @default(DRAFT)
+  validUntil         DateTime?
+  createdByUserId    String
+  createdByUser      User        @relation("UserProposals", fields: [createdByUserId], references: [id], onDelete: Cascade)
+  createdAt          DateTime    @default(now())
+
+  @@index([leadId])
+  @@map("proposals")
+}
+
+// ---------------------------------------------------------
+// 4. Phase 9 Knowledge & Institutional Intelligence
+// ---------------------------------------------------------
+model KnowledgeItemRecord {
+  id                      String    @id @default(cuid())
+  companyId               String    @default("comp_boona_fm_default")
+  title                   String
+  summary                 String    @db.Text
+  content                 String    @db.Text
+  knowledgeType           String    @default("SALES_PLAYBOOK")
+  epistemicClassification String    @default("OBSERVATION")
+  sourceType              String    @default("CRM")
+  sourceId                String?
+  sourceProvenance        String?   @db.Text
+  evidence                Json
+  confidence              Int       @default(80)
+  qualityScore            Int       @default(80)
+  status                  String    @default("ACTIVE")
+  authorId                String
+  authorName              String
+  authorRole              String    @default("SALES_REP")
+  approvedByUserId        String?
+  approvedByName          String?
+  approvedAt              DateTime?
+  validatedAt             DateTime?
+  validatedByUserId       String?
+  validatedByName         String?
+  validationReason        String?   @db.Text
+  validationStatus        String?
+  createdAt               DateTime  @default(now())
+  updatedAt               DateTime  @updatedAt
+  expiresAt               DateTime?
+  ttlDays                 Int?
+  version                 Int       @default(1)
+  isAIGenerated           Boolean   @default(false)
+  isAIGrounded            Boolean   @default(true)
+  possibleDuplicateOfId   String?
+  tags                    Json?
+  relatedProducts         Json?
+  relatedTerritories      Json?
+  relatedBusinessTypes    Json?
+  relatedCompanyId        String?
+  relatedLeadId           String?
+  relatedOpportunityId    String?
+  relatedExperimentId     String?
+  pitchDetails            Json?
+  objectionDetails        Json?
+  feedbackSummary         Json?
+
+  versions                KnowledgeVersionRecord[]
+  feedbacks               KnowledgeFeedbackRecord[]
+
+  @@index([companyId])
+  @@index([companyId, status])
+  @@index([knowledgeType])
+  @@index([epistemicClassification])
+  @@index([status])
+  @@index([authorId])
+  @@index([validatedAt])
+  @@index([expiresAt])
+  @@index([createdAt])
+  @@map("knowledge_items")
+}
+
+model KnowledgeVersionRecord {
+  id              String              @id @default(cuid())
+  knowledgeItemId String
+  knowledgeItem   KnowledgeItemRecord @relation(fields: [knowledgeItemId], references: [id], onDelete: Cascade)
+  version         Int
+  authorId        String
+  authorName      String
+  authorRole      String
+  title           String
+  summary         String              @db.Text
+  content         String              @db.Text
+  changeSummary   String              @db.Text
+  createdAt       DateTime            @default(now())
+
+  @@index([knowledgeItemId])
+  @@map("knowledge_versions")
+}
+
+model KnowledgeFeedbackRecord {
+  id              String              @id @default(cuid())
+  knowledgeItemId String
+  knowledgeItem   KnowledgeItemRecord @relation(fields: [knowledgeItemId], references: [id], onDelete: Cascade)
+  userId          String
+  userName        String
+  userRole        String
+  type            String              // HELPFUL, NOT_HELPFUL, OUTDATED, INCORRECT
+  comment         String?             @db.Text
+  createdAt       DateTime            @default(now())
+
+  @@index([knowledgeItemId])
+  @@index([userId])
+  @@map("knowledge_feedbacks")
+}
+
+// ---------------------------------------------------------
+// 5. Phase 10 Revenue Forecasting Snapshots
+// ---------------------------------------------------------
+model ForecastSnapshotRecord {
+  id                            String   @id @default(cuid())
+  companyId                     String   @default("comp_boona_fm_default")
+  snapshotDate                  DateTime @default(now())
+  forecastPeriod                String   @default("THIS_MONTH")
+  periodStartDate               DateTime
+  periodEndDate                 DateTime
+  totalPipelineUGX              BigInt   @default(0)
+  weightedForecastUGX           BigInt   @default(0)
+  committedForecastUGX          BigInt   @default(0)
+  upsideForecastUGX             BigInt   @default(0)
+  atRiskAmountUGX               BigInt   @default(0)
+  closedRevenueUGX              BigInt   @default(0)
+  quotaUGX                      BigInt   @default(0)
+  projectedAttainmentPercentage Float    @default(0.0)
+  forecastGapUGX                BigInt   @default(0)
+  dealCount                     Int      @default(0)
+  createdByUserId               String?
+  createdByName                 String?
+  notes                         String?  @db.Text
+  snapshotPayload               Json?
+  createdAt                     DateTime @default(now())
+
+  @@index([companyId])
+  @@index([companyId, snapshotDate])
+  @@index([forecastPeriod])
+  @@map("forecast_snapshots")
+}
