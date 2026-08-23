@@ -126,9 +126,21 @@ export type ProductServiceType =
   | 'PROGRAM_SPONSORSHIP'
   | 'ROADSHOW_REMOTE_BROADCAST'
   | 'OUTSIDE_BROADCAST_OB'
+  | 'OUTSIDE_BROADCAST'
+  | 'OUTSIDE_BROADCAST_LIVE'
   | 'DIGITAL_PLUS_ON_AIR'
+  | 'DIGITAL_SOCIAL_COMBO'
+  | 'DIGITAL_SOCIAL_MEDIA_BUNDLE'
   | 'NEWS_BULLETIN_SPONSORSHIP'
-  | 'SPECIAL_ANNOUNCEMENT';
+  | 'SPECIAL_ANNOUNCEMENT'
+  | 'TALKSHOW_FEATURE'
+  | 'TALKSHOW_SPONSORSHIP'
+  | 'SPORTS_DESK_SPONSORSHIP'
+  | 'MORNING_DRIVE_PRIME_SPOT'
+  | 'EVENING_DRIVE_SPOT'
+  | 'ROTATIONAL_SPOT_BUNDLE'
+  | 'CUSTOM_ACTIVATION_EVENT'
+  | 'PRESENTER_ENDORSEMENT';
 
 export type ProposalStatus = 'DRAFT' | 'SENT' | 'ACCEPTED' | 'REJECTED' | 'EXPIRED';
 
@@ -144,6 +156,7 @@ export interface Opportunity {
   contactPhone?: string | null;
   district?: string;
   title: string;
+  name?: string;
   productService: ProductServiceType;
   amountUGX: number;
   probability: number; // 0 - 100
@@ -151,6 +164,7 @@ export interface Opportunity {
   stage: PipelineStage;
   expectedCloseDate?: string | null;
   actualCloseDate?: string | null;
+  closeDate?: string | null;
   closedAt?: string | null;
   isWon?: boolean;
   isLost?: boolean;
@@ -159,6 +173,8 @@ export interface Opportunity {
   currency?: string;
   assignedUserId?: string | null;
   assignedSalesperson: string;
+  assignedTo?: string;
+  assignedToName?: string;
   leadTemperature?: LeadTemperature;
   leadPriority?: SalesPriority;
   priorityScore?: number;
@@ -524,6 +540,8 @@ export interface Lead {
   lossReason?: string;
   assignedUserId?: string | null;
   assignedSalesperson: string;
+  assignedTo?: string;
+  assignedToName?: string;
   notes: string;
   isArchived?: boolean;
   lastContactedDate?: string;
@@ -560,6 +578,8 @@ export type ActiveTab =
   | 'pipeline' 
   | 'activities' 
   | 'proposals' 
+  | 'retention'
+  | 'strategy'
   | 'analytics' 
   | 'experiments'
   | 'knowledge'
@@ -2406,5 +2426,1240 @@ export interface ManagerAutomationDashboardData {
   }>;
 }
 
+// =========================================================
+// 16. Phase 12: Customer Retention, Renewal & Account Expansion
+// =========================================================
 
+export type AccountLifecycleState =
+  | 'PROSPECT'
+  | 'WON'
+  | 'ACTIVE_CUSTOMER'
+  | 'RENEWAL_UPCOMING'
+  | 'RENEWAL_IN_PROGRESS'
+  | 'RENEWED'
+  | 'EXPANSION_OPPORTUNITY'
+  | 'EXPANDED'
+  | 'CHURN_RISK'
+  | 'CHURNED';
+
+export type RenewalWindowStatus =
+  | 'RENEWAL_NOT_YET_DUE'    // > 90 days
+  | 'RENEWAL_PLANNING'       // 61-90 days
+  | 'RENEWAL_PREPARATION'    // 31-60 days
+  | 'RENEWAL_URGENT'         // 8-30 days
+  | 'RENEWAL_CRITICAL'       // 0-7 days
+  | 'RENEWAL_OVERDUE';       // past renewal date (< 0 days)
+
+export type CustomerHealthCategory = 'HEALTHY' | 'STABLE' | 'WATCH' | 'AT_RISK' | 'CRITICAL';
+
+export interface CustomerHealthBreakdown {
+  revenueValueScore: number;         // max 20
+  engagementRecencyScore: number;     // max 20
+  renewalProximityScore: number;      // max 20
+  productUtilizationScore: number;    // max 15
+  relationshipStrengthScore: number;  // max 10
+  activityConsistencyScore: number;   // max 10
+  expansionSignalsScore: number;      // max 5
+  totalHealthScore: number;           // 0 - 100
+  category: CustomerHealthCategory;
+  dimensionsEvidence: Record<string, string[]>;
+}
+
+export type ChurnRiskSeverity = 'CRITICAL' | 'HIGH' | 'MEDIUM' | 'LOW' | 'NONE';
+
+export type ChurnRiskSignalType =
+  | 'RENEWAL_OVERDUE'
+  | 'PROLONGED_INACTIVITY'
+  | 'DECLINING_INTERACTION'
+  | 'UNRESOLVED_OBJECTION'
+  | 'DECLINING_COMMERCIAL_ENGAGEMENT'
+  | 'MISSED_FOLLOW_UPS'
+  | 'STALLED_RENEWAL'
+  | 'KEY_CONTACT_LOSS'
+  | 'COMPETITOR_PRESSURE'
+  | 'HISTORICAL_CHURN_INDICATOR';
+
+export interface ChurnRiskSignal {
+  id: string;
+  customerId: string;
+  companyId: string;
+  signalType: ChurnRiskSignalType;
+  severity: ChurnRiskSeverity;
+  title: string;
+  evidence: string[];
+  detectionRule: string;
+  detectedAt: string;
+  recommendedAction: string;
+}
+
+export type ExpansionOpportunityType =
+  | 'CROSS_SELL_PRODUCT'
+  | 'TERRITORY_EXPANSION'
+  | 'SEASONAL_CAMPAIGN'
+  | 'SPONSORSHIP_UPGRADE'
+  | 'DIGITAL_ADD_ON'
+  | 'FREQUENCY_INCREASE'
+  | 'ADD_ON_SERVICES';
+
+export type ExpansionStage =
+  | 'IDENTIFIED'
+  | 'QUALIFIED'
+  | 'ENGAGED'
+  | 'PROPOSED'
+  | 'PROPOSAL'
+  | 'NEGOTIATION'
+  | 'WON'
+  | 'LOST';
+
+export type ExpansionPriority = 'HIGH' | 'MEDIUM' | 'LOW';
+
+export interface ExpansionOpportunity {
+  id: string;
+  customerId: string;
+  companyId: string;
+  companyName: string;
+  opportunityId?: string | null;
+  expansionType: ExpansionOpportunityType;
+  productService: ProductServiceType;
+  potentialAmountUGX: number;
+  probability: number;
+  stage: ExpansionStage;
+  priority: ExpansionPriority;
+  evidence: string[];
+  rationale: string;
+  recommendedAction: string;
+  assignedUserId: string;
+  assignedSalesperson: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export type RenewalStage =
+  | 'IDENTIFIED'
+  | 'PLANNING'
+  | 'CONTACTED'
+  | 'IN_DISCUSSION'
+  | 'REVIEW_MEETING'
+  | 'RENEWAL_PROPOSAL'
+  | 'NEGOTIATION'
+  | 'RENEWED'
+  | 'LOST';
+
+export interface RenewalCycle {
+  id: string;
+  customerId: string;
+  companyId: string;
+  companyName: string;
+  originalOpportunityId?: string | null;
+  renewalOpportunityId?: string | null;
+  cycleNumber: number;
+  contractStartDate: string;
+  contractEndDate: string;
+  renewalDate: string;
+  renewalWindowStatus: RenewalWindowStatus;
+  daysUntilRenewal: number;
+  currentContractValueUGX: number;
+  targetRenewalValueUGX: number;
+  actualRenewedValueUGX?: number | null;
+  stage: RenewalStage;
+  renewalProbability: number;
+  lossReason?: string | null;
+  assignedUserId: string;
+  assignedSalesperson: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CustomerCommercialProfile {
+  id: string;
+  companyId: string;
+  companyName: string;
+  industry: string;
+  district: string;
+  region: string;
+  assignedUserId: string;
+  assignedSalesperson: string;
+  lifecycleState: AccountLifecycleState;
+  contractStartDate?: string | null;
+  contractEndDate?: string | null;
+  renewalDate?: string | null;
+  renewalWindowStatus: RenewalWindowStatus;
+  daysUntilRenewal: number;
+  originalContractValueUGX: number;
+  currentContractValueUGX: number;
+  renewalValueUGX: number;
+  revenueAtRiskUGX: number;
+  totalLifetimeRevenueUGX: number;
+  closedDealsCount: number;
+  renewalCount: number;
+  expansionCount: number;
+  productsPurchased: ProductServiceType[];
+  territories: string[];
+  healthScore: number;
+  healthCategory: CustomerHealthCategory;
+  healthBreakdown: CustomerHealthBreakdown;
+  churnRiskSeverity: ChurnRiskSeverity;
+  churnSignals: ChurnRiskSignal[];
+  expansionOpportunities: ExpansionOpportunity[];
+  activeRenewalCycle?: RenewalCycle | null;
+  lastInteractionDate?: string | null;
+  nextScheduledFollowUpDate?: string | null;
+  isArchived?: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CustomerRetentionQueueItem {
+  id: string;
+  customerId: string;
+  companyId: string;
+  companyName: string;
+  contactName: string;
+  contactPhone: string;
+  lifecycleState: AccountLifecycleState;
+  healthScore: number;
+  healthCategory: CustomerHealthCategory;
+  churnRiskSeverity: ChurnRiskSeverity;
+  renewalWindowStatus: RenewalWindowStatus;
+  daysUntilRenewal: number;
+  revenueAtRiskUGX: number;
+  currentContractValueUGX: number;
+  expansionPotentialUGX: number;
+  recommendedAction: string;
+  recommendedChannel: string;
+  actionUrgency: ActionUrgencyLevel;
+  rationale: string;
+  ownerId: string;
+  ownerName: string;
+  priorityRank: number;
+}
+
+export interface CustomerRetentionOverview {
+  companyId: string;
+  generatedAt: string;
+  activeCustomersCount: number;
+  totalContractValueUGX: number;
+  annualizedRunRateUGX: number;
+  upcomingRenewalRevenueUGX: number;
+  revenueAtRiskUGX: number;
+  churnRiskAccountsCount: number;
+  criticalRenewalsCount: number;
+  overdueRenewalsCount: number;
+  expansionPipelineUGX: number;
+  expansionOpportunitiesCount: number;
+  historicalRenewalRatePercent: number;
+  averageCustomerHealthScore: number;
+  healthDistribution: Record<CustomerHealthCategory, number>;
+  churnDistribution: Record<ChurnRiskSeverity, number>;
+  renewalWindowDistribution: Record<RenewalWindowStatus, number>;
+}
+
+// =========================================================
+// Phase 13: Customer Lifetime Value, Portfolio Economics & Strategic Account Intelligence
+// =========================================================
+
+export type EconomicValueTier =
+  | 'STRATEGIC'
+  | 'HIGH_VALUE'
+  | 'GROWTH'
+  | 'CORE'
+  | 'LOW_VALUE'
+  | 'AT_RISK_VALUE';
+
+export type AccountPenetrationType =
+  | 'SINGLE_PRODUCT'
+  | 'MODERATELY_PENETRATED'
+  | 'MULTI_PRODUCT'
+  | 'MULTI_TERRITORY'
+  | 'DEEPLY_PENETRATED'
+  | 'UNDERPENETRATED'
+  | 'EXPANSION_READY';
+
+export type PortfolioConcentrationLevel =
+  | 'LOW_CONCENTRATION'
+  | 'MODERATE_CONCENTRATION'
+  | 'HIGH_CONCENTRATION'
+  | 'CRITICAL_CONCENTRATION';
+
+export type StrategicTier =
+  | 'TIER_1_STRATEGIC'
+  | 'TIER_2_HIGH_IMPACT'
+  | 'TIER_3_CORE'
+  | 'TIER_3_DEVELOPING'
+  | 'TIER_4_OPPORTUNISTIC'
+  | 'STANDARD_ACCOUNT'
+  | 'TIER_1_ENTERPRISE'
+  | 'TIER_2_REGIONAL_COMMERCIAL'
+  | 'TIER_3_CORE_COMMERCIAL'
+  | 'TIER_4_LOCAL_RETAIL';
+
+export type PortfolioSegment =
+  | 'HIGH_VALUE_LOW_RISK'
+  | 'HIGH_VALUE_HIGH_RISK'
+  | 'HIGH_VALUE_HIGH_EXPANSION'
+  | 'LOW_VALUE_HIGH_EXPANSION'
+  | 'LOW_VALUE_LOW_EXPANSION'
+  | 'HIGH_REVENUE_UNDERPENETRATED'
+  | 'HIGH_REVENUE_OVERCONCENTRATED'
+  | 'RENEWAL_CRITICAL'
+  | 'CHURN_RISK'
+  | 'STRATEGIC_ACCOUNT';
+
+export type CustomerValueMovementState =
+  | 'EXPANDING'
+  | 'STABLE'
+  | 'CONTRACTING'
+  | 'CHURNED'
+  | 'REACTIVATED';
+
+export type RevenueValueType =
+  | 'REALIZED_VALUE'
+  | 'EXPECTED_VALUE'
+  | 'PROJECTED_VALUE';
+
+export interface CustomerLifetimeValueBreakdown {
+  customerId: string;
+  totalRealizedRevenueUGX?: number;
+  realizedHistoricalRevenueUGX: number; // REALIZED_VALUE
+  currentContractValueUGX: number; // REALIZED_VALUE contracted
+  renewalValueUGX: number;
+  renewalProbability: number; // 0..1
+  expectedRenewalValueUGX: number; // EXPECTED_VALUE (renewalValue * probability)
+  expansionValueUGX: number;
+  expansionProbability: number; // 0..1
+  expectedExpansionValueUGX: number; // EXPECTED_VALUE (expansionValue * probability)
+  expectedRelationshipYears?: number;
+  expectedFutureValueUGX: number; // PROJECTED_VALUE (expectedRenewal + expectedExpansion)
+  estimatedCLV_UGX: number; // PROJECTED_VALUE (realizedHistorical + expectedFuture)
+  clvConfidenceTier?: 'HIGH_CONFIDENCE' | 'MODERATE_CONFIDENCE' | 'LOW_CONFIDENCE';
+  methodology: {
+    modelType: string;
+    renewalWeightingFormula: string;
+    expansionWeightingFormula: string;
+    lifespanProxyFormula: string;
+    uncertaintyDisclaimers: string[];
+  };
+}
+
+export interface AccountPenetrationReport {
+  customerId: string;
+  companyId: string;
+  companyName: string;
+  penetrationType: AccountPenetrationType;
+  productsPurchased: ProductServiceType[];
+  productsUnpurchased: ProductServiceType[];
+  unadoptedProducts?: ProductServiceType[];
+  adoptedProductsCount?: number;
+  districtsServed: string[];
+  districtsUnserved: string[];
+  campaignFrequency: number;
+  contractFrequency: number;
+  hasDigitalAdoption: boolean;
+  hasSponsorshipAdoption: boolean;
+  hasActivationAdoption: boolean;
+  hasOutsideBroadcastAdoption: boolean;
+  catalogAdoptionRate: number; // 0..1
+  groundedExpansionRecommendations: Array<{
+    productService: ProductServiceType;
+    rationale: string;
+    estimatedPotentialUGX?: number;
+  }>;
+}
+
+export interface StrategicAccountProfile {
+  customerId?: string;
+  companyName?: string;
+  isStrategic: boolean;
+  strategicScore: number; // 0..100
+  strategicTier: StrategicTier;
+  reasons: string[];
+  strengths: string[];
+  risks: string[];
+  recommendedManagementAttention: string;
+}
+
+export interface CustomerValueMovementProfile {
+  movementState: CustomerValueMovementState;
+  previousContractValueUGX: number;
+  currentContractValueUGX: number;
+  renewalUpliftUGX: number;
+  expansionUpliftUGX: number;
+  contractionUGX: number;
+  churnLossUGX: number;
+  netMovementUGX: number;
+  netValueChangeUGX?: number;
+  growthPercentage?: number;
+  historicalTrajectory: Array<{
+    date: string;
+    dealTitle: string;
+    amountUGX: number;
+    product: ProductServiceType;
+  }>;
+}
+
+export interface CustomerEconomicProfile {
+  customerId: string;
+  customerName?: string;
+  companyId: string;
+  companyName: string;
+  industry: string;
+  district: string;
+  region: string;
+  assignedUserId: string;
+  assignedSalesperson: string;
+  assignedSalespersonId?: string;
+  salesRepId?: string;
+  salesRepName?: string;
+  tier?: string;
+  primaryProduct?: string;
+  totalHistoricalRevenueUGX: number;
+  currentContractValueUGX: number;
+  renewalRevenueUGX: number;
+  expansionRevenueUGX: number;
+  revenueAtRiskUGX: number;
+  activeContractCount: number;
+  completedCampaignCount: number;
+  productCount: number;
+  territoryCount: number;
+  averageContractValueUGX: number;
+  highestContractValueUGX: number;
+  firstWonDate: string | null;
+  mostRecentWonDate: string | null;
+  customerAgeDays: number;
+  renewalCount: number;
+  successfulRenewalCount: number;
+  renewalRate: number; // 0..1
+  expansionCount: number;
+  lastInteractionDate: string | null;
+  daysSinceLastInteraction: number;
+  currentHealthScore: number;
+  healthCategory: CustomerHealthCategory;
+  churnRisk: ChurnRiskSeverity;
+  expansionPotentialUGX: number;
+  economicValueTier: EconomicValueTier;
+  clv: CustomerLifetimeValueBreakdown;
+  penetration: AccountPenetrationReport;
+  portfolioSegment: PortfolioSegment;
+  strategicAccountData: StrategicAccountProfile;
+  valueMovement: CustomerValueMovementProfile;
+  retention?: any;
+  economics?: any;
+}
+
+export interface PortfolioConcentrationMetrics {
+  totalRealizedRevenueUGX: number;
+  topCustomerRevenueShare: {
+    customerId: string;
+    customerName: string;
+    revenueUGX: number;
+    sharePercent: number;
+  };
+  top5CustomersRevenueSharePercent: number;
+  top5RevenueUGX: number;
+  top10CustomersRevenueSharePercent: number;
+  top10RevenueUGX: number;
+  concentrationLevel: PortfolioConcentrationLevel;
+  warnings: string[];
+  territoryConcentration: Array<{
+    territory: string;
+    revenueUGX: number;
+    sharePercent: number;
+    customerCount: number;
+  }>;
+  productConcentration: Array<{
+    product: ProductServiceType;
+    revenueUGX: number;
+    sharePercent: number;
+    customerCount: number;
+  }>;
+  salespersonConcentration: Array<{
+    userId: string;
+    userName: string;
+    revenueUGX: number;
+    sharePercent: number;
+    customerCount: number;
+  }>;
+  renewalConcentration: {
+    topRenewalCustomerSharePercent: number;
+    totalUpcomingRenewalUGX: number;
+  };
+  revenueAtRiskConcentration: {
+    topRiskCustomerSharePercent: number;
+    totalRevenueAtRiskUGX: number;
+  };
+}
+
+export interface PortfolioEconomicsReport {
+  companyId: string;
+  generatedAt: string;
+  totalRealizedCustomerRevenueUGX: number;
+  activeCustomerRevenueUGX: number;
+  expectedRenewalRevenueUGX: number;
+  expectedExpansionRevenueUGX: number;
+  revenueAtRiskUGX: number;
+  projectedCustomerRevenueUGX: number;
+  estimatedPortfolioCLV_UGX: number;
+  averageCustomerRevenueUGX: number;
+  medianCustomerRevenueUGX: number;
+  customerCount: number;
+  activeCustomerCount: number;
+  renewedCustomerCount: number;
+  churnedCustomerCount: number;
+  expansionCustomerCount: number;
+  strategicCustomerCount: number;
+  tierBreakdown: Record<EconomicValueTier, { count: number; revenueUGX: number; percentOfTotal: number }>;
+  segmentBreakdown: Record<PortfolioSegment, { count: number; revenueUGX: number; percentOfTotal: number }>;
+  breakdowns: {
+    byTerritory: Array<{ name: string; revenueUGX: number; customerCount: number; activeCount: number }>;
+    byDistrict: Array<{ name: string; revenueUGX: number; customerCount: number; activeCount: number }>;
+    byProduct: Array<{ product: ProductServiceType; revenueUGX: number; customerCount: number }>;
+    bySalesperson: Array<{ userId: string; name: string; revenueUGX: number; customerCount: number; activeCount: number }>;
+  };
+  concentration: PortfolioConcentrationMetrics;
+  financialReconciliation: {
+    authoritativeWonRevenueUGX: number;
+    authoritativeClosedWonSumUGX?: number;
+    sumCustomerRevenueUGX: number;
+    isReconciled: boolean;
+    deltaUGX: number;
+    discrepancyUGX?: number;
+    territorySumUGX: number;
+    productSumUGX: number;
+    salespersonSumUGX: number;
+    isMultiDimensionReconciled: boolean;
+  };
+}
+
+export interface AICustomerAdvisorBrief {
+  customerId: string;
+  companyName: string;
+  renewalStrategy: {
+    keyObjective: string;
+    talkingPoints: string[];
+    proposedPackage: string;
+    proposedValueUGX: number;
+  };
+  churnRiskAnalysis: {
+    primaryRiskFactor: string;
+    interventionPlan: string;
+    urgencyLevel: string;
+  };
+  expansionRecommendations: Array<{
+    recommendedProduct: ProductServiceType;
+    rationale: string;
+    estimatedPotentialUGX: number;
+    salesHook: string;
+  }>;
+  meetingAgenda: Array<{
+    item: string;
+    durationMinutes: number;
+    objective: string;
+  }>;
+  anticipatedObjections: Array<{
+    objection: string;
+    counterResponse: string;
+  }>;
+  claims: Array<{
+    type: EpistemicClassification;
+    statement: string;
+    groundingEvidence?: string;
+  }>;
+  isAdvisory: true;
+  isGrounded: boolean;
+  confidence: number;
+  insufficientEvidence: boolean;
+  generatedAt: string;
+}
+
+export interface AIStrategicAccountBrief {
+  customerId: string;
+  companyName: string;
+  accountSummary: string;
+  strategicInterpretation: string;
+  retentionPriorities: string[];
+  expansionOpportunities: string[];
+  portfolioRisks: string[];
+  recommendedManagementActions: string[];
+  accountReviewAgenda: Array<{
+    item: string;
+    durationMinutes: number;
+    objective: string;
+  }>;
+  executiveTalkingPoints: string[];
+  claims: Array<{
+    type: EpistemicClassification;
+    statement: string;
+    groundingEvidence?: string;
+  }>;
+  isAdvisory: true;
+  isGrounded: boolean;
+  confidence: number;
+  insufficientEvidence: boolean;
+  generatedAt: string;
+}
+
+// =========================================================
+// Phase 14: Commercial Portfolio Strategy & Executive Growth Planning
+// =========================================================
+
+export type StrategicPortfolioSegment =
+  | 'DEFEND'
+  | 'RETAIN'
+  | 'EXPAND'
+  | 'ACCELERATE'
+  | 'DEVELOP'
+  | 'MONITOR'
+  | 'DEPRIORITIZE';
+
+export type GrowthLeverType =
+  | 'RETENTION'
+  | 'CROSS_SELL'
+  | 'UPSELL'
+  | 'REACTIVATION'
+  | 'TERRITORY_EXPANSION'
+  | 'PRODUCT_EXPANSION'
+  | 'NEW_ACCOUNT_ACQUISITION'
+  | 'PRICING_VALUE_PACKAGING'
+  | 'DIGITAL_EXTENSION'
+  | 'SPONSORSHIP_EXPANSION';
+
+export type TerritoryStrategyClassification =
+  | 'ACCELERATE'
+  | 'GROW'
+  | 'DEFEND'
+  | 'RECOVER'
+  | 'MONITOR';
+
+export type ProductStrategyClassification =
+  | 'CORE_REVENUE_PRODUCT'
+  | 'GROWTH_PRODUCT'
+  | 'CROSS_SELL_PRODUCT'
+  | 'EMERGING_PRODUCT'
+  | 'UNDERPERFORMING_PRODUCT'
+  | 'INSUFFICIENT_DATA';
+
+export type ResourceRecommendationSafety =
+  | 'RECOMMENDATION'
+  | 'SAFE_AUTOMATION'
+  | 'APPROVAL_REQUIRED';
+
+export type StrategicInitiativeStatus =
+  | 'DRAFT'
+  | 'PROPOSED'
+  | 'PENDING_APPROVAL'
+  | 'APPROVED'
+  | 'IN_PROGRESS'
+  | 'ACTIVE'
+  | 'BLOCKED'
+  | 'PAUSED'
+  | 'COMPLETED'
+  | 'CANCELLED'
+  | 'REJECTED';
+
+export type StrategicTimeHorizon =
+  | 'NEXT_30_DAYS'
+  | 'DAYS_31_60'
+  | 'DAYS_61_90';
+
+export interface StrategicOpportunityScoreBreakdown {
+  totalScore: number; // 0-100
+  realizedRevenueScore: number; // 0-15 (15% weight)
+  clvScore: number; // 0-15 (15% weight)
+  healthRiskScore: number; // 0-15 (15% weight)
+  expansionPotentialScore: number; // 0-15 (15% weight)
+  renewalUrgencyScore: number; // 0-10 (10% weight)
+  territoryMomentumScore: number; // 0-10 (10% weight)
+  productPenetrationScore: number; // 0-10 (10% weight)
+  strategicTierScore: number; // 0-10 (10% weight)
+  weights: {
+    realizedRevenue: number; // 0.15
+    clv: number; // 0.15
+    healthRisk: number; // 0.15
+    expansionPotential: number; // 0.15
+    renewalUrgency: number; // 0.10
+    territoryMomentum: number; // 0.10
+    productPenetration: number; // 0.10
+    strategicTier: number; // 0.10
+    totalWeight: number; // 1.0 (100%)
+  };
+}
+
+export interface StrategicPriorityQueueItem {
+  id: string;
+  customerId: string;
+  companyName: string;
+  district: string;
+  territory: string;
+  assignedSalesperson: string;
+  assignedUserId?: string;
+  priorityScore: number; // 0-100
+  scoreBreakdown: StrategicOpportunityScoreBreakdown;
+  strategyClassification: StrategicPortfolioSegment;
+  realizedRevenueUGX: number;
+  revenueAtRiskUGX: number;
+  incrementalRevenuePotentialUGX: number;
+  clvUGX: number;
+  healthCategory: CustomerHealthCategory;
+  renewalStatus: RenewalWindowStatus;
+  urgency: 'CRITICAL' | 'HIGH' | 'MEDIUM' | 'LOW';
+  primaryGrowthLever: GrowthLeverType;
+  supportingEvidence: string[];
+  recommendedAction: string;
+  resourceAllocation: {
+    actionType: string;
+    targetRole: UserRole;
+    safetyLevel: ResourceRecommendationSafety;
+    description: string;
+  };
+  rank: number;
+}
+
+export interface TerritoryStrategySummary {
+  territory: string;
+  district: string;
+  realizedRevenueUGX: number;
+  forecastRevenueUGX: number;
+  revenueAtRiskUGX: number;
+  customerCount: number;
+  activeCustomerCount: number;
+  churnRiskCustomerCount: number;
+  averageCLV_UGX: number;
+  expansionPotentialUGX: number;
+  productPenetrationRate: number;
+  pipelineCoverageRatio: number;
+  strategicOpportunityScore: number;
+  strategicClassification: TerritoryStrategyClassification;
+  topCustomers: Array<{
+    customerId: string;
+    companyName: string;
+    revenueUGX: number;
+    strategicSegment: StrategicPortfolioSegment;
+  }>;
+  recommendedStrategy: string;
+  whitespaceCount: number;
+}
+
+export interface ProductStrategySummary {
+  product: ProductServiceType | string;
+  realizedRevenueUGX: number;
+  forecastRevenueUGX: number;
+  customerAdoptionCount: number;
+  penetrationRate: number;
+  averageDealValueUGX: number;
+  renewalRate: number;
+  expansionPotentialUGX: number;
+  revenueConcentrationPercent: number;
+  territoryAdoptionCount: number;
+  whitespaceCount: number;
+  strategicClassification: ProductStrategyClassification;
+  strategicRecommendations: string[];
+}
+
+export interface GrowthLeverSummary {
+  lever: GrowthLeverType;
+  label: string;
+  description: string;
+  addressableAccountsCount: number;
+  currentRevenueUGX: number;
+  potentialIncrementalRevenueUGX: number;
+  riskExposureUGX: number;
+  confidenceScore: number; // 0-100
+  priority: 'HIGH' | 'MEDIUM' | 'LOW';
+  supportingEvidence: string[];
+  recommendedPlaybook: string;
+}
+
+export interface StrategicInitiativeHistoryEntry {
+  actorId: string;
+  actorName: string;
+  actorRole: UserRole;
+  previousState: StrategicInitiativeStatus;
+  newState: StrategicInitiativeStatus;
+  timestamp: string;
+  rationale: string;
+}
+
+export interface StrategicInitiative {
+  id: string;
+  initiativeId: string;
+  companyId: string;
+  title: string;
+  objective?: string;
+  horizon: StrategicTimeHorizon;
+  strategicCategory: string;
+  initiativeType?: StrategicInitiativeType;
+  targetAccounts: string[];
+  targetTerritories: string[];
+  targetProducts: Array<ProductServiceType | string>;
+  expectedIncrementalRevenueUGX: number;
+  expectedRevenueImpactUGX?: number;
+  revenueAtRiskUGX: number;
+  realizedRevenueImpactUGX?: number;
+  confidence: number;
+  priority: 'CRITICAL' | 'HIGH' | 'MEDIUM' | 'LOW';
+  rationale: string;
+  requiredAction: string;
+  ownerId?: string;
+  ownerName?: string;
+  ownerRole: UserRole;
+  sponsorId?: string;
+  sponsorName?: string;
+  sponsorRole?: UserRole;
+  dueDate?: string;
+  sourceIntelligence?: string;
+  isSensitive?: boolean;
+  sensitivityReason?: string;
+  approvalMetadata?: {
+    approvalStatus?: 'PENDING' | 'APPROVED' | 'REJECTED';
+    requiredRole?: UserRole;
+    requestedAt?: string;
+    requestedBy?: { id: string; name: string; role: UserRole; timestamp?: string };
+    approvedBy?: { id: string; name: string; role: UserRole; timestamp?: string };
+    rejectedBy?: { id: string; name: string; role: UserRole; timestamp?: string };
+    rejectionReason?: string;
+    approvalNotes?: string;
+  };
+  status: StrategicInitiativeStatus;
+  history: StrategicInitiativeHistoryEntry[];
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface Executive306090Plan {
+  next30Days: {
+    horizon: 'NEXT_30_DAYS';
+    title: string;
+    focusTheme: string;
+    targetIncrementalUGX: number;
+    riskToDefendUGX: number;
+    initiatives: StrategicInitiative[];
+  };
+  days31to60: {
+    horizon: 'DAYS_31_60';
+    title: string;
+    focusTheme: string;
+    targetIncrementalUGX: number;
+    riskToDefendUGX: number;
+    initiatives: StrategicInitiative[];
+  };
+  days61to90: {
+    horizon: 'DAYS_61_90';
+    title: string;
+    focusTheme: string;
+    targetIncrementalUGX: number;
+    riskToDefendUGX: number;
+    initiatives: StrategicInitiative[];
+  };
+  totalPlannedIncrementalUGX: number;
+  totalRiskMitigatedUGX: number;
+  activeInitiativeCount: number;
+}
+
+export type StrategicScenarioType =
+  | 'RETENTION_FIRST'
+  | 'EXPANSION_FIRST'
+  | 'TERRITORY_GROWTH'
+  | 'PRODUCT_CROSS_SELL'
+  | 'DEFENSIVE'
+  | 'BALANCED';
+
+export interface StrategicScenarioSimulationInput {
+  scenarioType: StrategicScenarioType;
+  retentionUpliftPercent?: number; // e.g. 10 means +10%
+  churnReductionPercent?: number; // e.g. 20 means -20% churn risk
+  expansionUpliftPercent?: number; // e.g. 15 means +15%
+  crossSellAdoptionRatePercent?: number; // e.g. 25%
+  territoryExpansionTargets?: string[];
+  targetProductFocus?: ProductServiceType[];
+}
+
+export interface StrategicScenarioSimulationResult {
+  scenarioType: StrategicScenarioType;
+  isSimulated: true;
+  baseline: {
+    realizedRevenueUGX: number;
+    forecastRevenueUGX: number;
+    revenueAtRiskUGX: number;
+    potentialIncrementalRevenueUGX: number;
+    totalPortfolioCLV_UGX: number;
+  };
+  simulated: {
+    realizedRevenueUGX: number; // constant baseline invariant
+    forecastRevenueUGX: number;
+    simulatedRevenueAtRiskUGX: number;
+    simulatedIncrementalRevenueUGX: number;
+    projectedTotalPortfolioValueUGX: number;
+    riskMitigatedUGX: number;
+    netRevenueUpliftUGX: number;
+  };
+  deltas: {
+    incrementalUpliftUGX: number;
+    riskMitigationUGX: number;
+    netPortfolioValueDeltaUGX: number;
+    percentageGrowth: number;
+  };
+  growthLeverImpacts: Array<{
+    lever: GrowthLeverType;
+    baselineUGX: number;
+    simulatedUGX: number;
+    deltaUGX: number;
+  }>;
+  keyAssumptions: string[];
+  recommendedExecutionSteps: string[];
+  simulatedAt: string;
+}
+
+export interface AIExecutiveStrategyBrief {
+  companyId: string;
+  portfolioSummary: string;
+  strategicPriorities: string[];
+  growthOpportunities: string[];
+  criticalRisks: string[];
+  executiveMeetingAgenda: Array<{
+    item: string;
+    durationMinutes: number;
+    objective: string;
+  }>;
+  managementQuestions: string[];
+  recommendedInterventions: string[];
+  tradeOffAnalysis: Array<{
+    lever: string;
+    upside: string;
+    downsideRisk: string;
+  }>;
+  claims: Array<{
+    type: EpistemicClassification;
+    statement: string;
+    groundingEvidence?: string;
+  }>;
+  isAdvisory: true;
+  isGrounded: boolean;
+  confidence: number;
+  insufficientEvidence: boolean;
+  generatedAt: string;
+}
+
+export interface CommercialPortfolioStrategyReport {
+  companyId: string;
+  generatedAt: string;
+  reconciliation: {
+    authoritativeWonRevenueUGX: number;
+    sumCustomerRevenueUGX: number;
+    sumTerritoryRevenueUGX: number;
+    sumProductRevenueUGX: number;
+    isReconciled: boolean;
+    discrepancyUGX: number;
+  };
+  metrics: {
+    totalRealizedRevenueUGX: number;
+    totalForecastRevenueUGX: number;
+    totalRevenueAtRiskUGX: number;
+    totalPotentialIncrementalRevenueUGX: number;
+    totalPortfolioCLV_UGX: number;
+    totalCustomerCount: number;
+    activeCustomerCount: number;
+    atRiskCustomerCount: number;
+    expansionReadyCount: number;
+    strategicAccountCount: number;
+  };
+  segmentationSummary: Record<StrategicPortfolioSegment, {
+    count: number;
+    revenueUGX: number;
+    revenueAtRiskUGX: number;
+    incrementalPotentialUGX: number;
+  }>;
+  priorityQueue: StrategicPriorityQueueItem[];
+  plan306090: Executive306090Plan;
+  territoryStrategies: TerritoryStrategySummary[];
+  productStrategies: ProductStrategySummary[];
+  growthLevers: GrowthLeverSummary[];
+  initiatives: StrategicInitiative[];
+}
+
+// =========================================================
+// Phase 15: Strategic Portfolio Execution & Executive Action Management
+// =========================================================
+
+export type StrategicInitiativeType =
+  | 'RETAIN_KEY_ACCOUNT'
+  | 'RECOVER_AT_RISK_ACCOUNT'
+  | 'RENEW_HIGH_VALUE_ACCOUNT'
+  | 'EXPAND_ACCOUNT'
+  | 'CROSS_SELL_PRODUCT'
+  | 'DEFEND_REVENUE'
+  | 'REDUCE_CONCENTRATION_RISK'
+  | 'DEVELOP_TERRITORY'
+  | 'IMPROVE_PRODUCT_MIX'
+  | 'REACTIVATE_DORMANT_ACCOUNT'
+  | 'EXPANSION'
+  | 'CREDIT_RISK'
+  | 'RATE_CARD_DISCOUNT'
+  | 'COMMISSION_EXCEPTION'
+  | 'GRASSROOTS_ACTIVATION'
+  | 'PRIME_TIME_SPONSORSHIP'
+  | 'OUTSIDE_BROADCAST'
+  | (string & {});
+
+export type StrategicInitiativePriority = 'CRITICAL' | 'HIGH' | 'MEDIUM' | 'LOW';
+
+export interface StrategicActionScoreBreakdown {
+  totalScore: number; // 0-100
+  revenueImpactScore?: number; // 0-25
+  strategicImportanceScore?: number; // 0-20
+  urgencyScore?: number; // 0-15
+  healthRiskScore?: number; // 0-15
+  executionFeasibilityScore?: number; // 0-15
+  resourceEffortScore?: number; // 0-10
+  blockedPenalty?: number; // 0 or 20
+  isActionable?: boolean;
+  revenueAtRiskScore: number; // 0-20 (20% weight)
+  expectedImpactScore: number; // 0-20 (20% weight)
+  clvScore: number; // 0-15 (15% weight)
+  strategicTierScore: number; // 0-10 (10% weight)
+  renewalUrgencyScore: number; // 0-10 (10% weight)
+  churnRiskScore: number; // 0-10 (10% weight)
+  expansionScore: number; // 0-5 (5% weight)
+  concentrationRiskScore: number; // 0-5 (5% weight)
+  executionUrgencyScore: number; // 0-5 (5% weight)
+  weights: {
+    revenueAtRisk: number; // 0.20
+    expectedImpact: number; // 0.20
+    clv: number; // 0.15
+    strategicTier: number; // 0.10
+    renewalUrgency: number; // 0.10
+    churnRisk: number; // 0.10
+    expansion: number; // 0.05
+    concentrationRisk: number; // 0.05
+    executionUrgency: number; // 0.05
+    totalWeight: number; // 1.0 (100%)
+  };
+}
+
+export type ExecutiveActionCategory =
+  | 'RETENTION'
+  | 'RENEWAL'
+  | 'EXPANSION'
+  | 'STRATEGIC_ACCOUNT'
+  | 'CONCENTRATION_RISK'
+  | 'TERRITORY'
+  | 'PRODUCT_MIX'
+  | 'BLOCKED_INITIATIVE'
+  | 'OVERDUE_ACTION';
+
+export interface ExecutiveActionQueueItem {
+  id: string;
+  initiativeId?: string;
+  companyId: string;
+  title: string;
+  category: ExecutiveActionCategory;
+  actionType?: string;
+  actionScore?: number;
+  urgencyHorizon?: string;
+  priorityScore: number; // 0-100
+  scoreBreakdown: StrategicActionScoreBreakdown;
+  priority: StrategicInitiativePriority;
+  whyThisMatters: string;
+  whatShouldHappen: string;
+  whoOwnsIt: {
+    id: string;
+    name: string;
+    role: UserRole;
+  };
+  whenItShouldHappen: string; // timeline / deadline description
+  expectedCommercialImpactUGX: number;
+  revenueAtRiskUGX: number;
+  riskIfIgnored: string;
+  targetCustomer?: {
+    id: string;
+    name: string;
+    district?: string;
+  };
+  targetTerritory?: string;
+  targetProduct?: string;
+  status: 'PENDING' | 'IN_PROGRESS' | 'BLOCKED' | 'COMPLETED' | 'ESCALATED';
+  rank: number;
+}
+
+export interface ExecutionTrackingMetrics {
+  plannedActionsCount: number;
+  completedActionsCount: number;
+  overdueActionsCount: number;
+  blockedActionsCount: number;
+  completionRate: number; // 0..1
+  completionRatePercent: number; // 0..100
+  averageExecutionTimeDays: number;
+  initiativeSuccessRate: number; // 0..1
+  totalExpectedImpactUGX: number;
+  totalRealizedImpactUGX: number;
+  varianceUGX: number; // realized - expected
+  realizationRate: number; // realized / expected (0 if expected = 0)
+  revenueProtectedUGX: number;
+  revenueExpandedUGX: number;
+  revenueRecoveredUGX: number;
+}
+
+export interface InitiativePerformanceItem {
+  id: string;
+  initiativeId: string;
+  title: string;
+  initiativeType: StrategicInitiativeType | string;
+  status: StrategicInitiativeStatus;
+  expectedRevenueImpactUGX: number;
+  realizedRevenueImpactUGX: number;
+  varianceUGX: number;
+  realizationRate: number;
+  completionTimeDays?: number;
+  isOverdue: boolean;
+  blockerReason?: string;
+}
+
+export interface InitiativePerformanceAnalysis {
+  status: 'SUCCESS' | 'INSUFFICIENT_DATA';
+  hasSufficientData: boolean;
+  totalInitiatives: number;
+  completedCount: number;
+  activeCount: number;
+  blockedCount: number;
+  totalExpectedRevenueImpactUGX: number;
+  totalRealizedRevenueImpactUGX: number;
+  roiPercentage: number;
+  authoritativeWonRevenueUGX: number;
+  isReconciled: boolean;
+  discrepancyUGX: number;
+  metrics: ExecutionTrackingMetrics;
+  initiativesEvaluatedCount: number;
+  completedInitiativesCount: number;
+  topPerformingInitiatives: InitiativePerformanceItem[];
+  underperformingInitiatives: InitiativePerformanceItem[];
+  disclaimers: string[];
+}
+
+export type EscalationSeverity = 'CRITICAL' | 'HIGH' | 'MEDIUM';
+export type EscalationStatus = 'OPEN' | 'ACKNOWLEDGED' | 'RESOLVED';
+export type EscalationType = 'BLOCKED_INITIATIVE' | 'SEVERE_CHURN_RISK' | 'OVERDUE_ACTION' | 'OVERDUE_RENEWAL';
+
+export interface ManagementEscalation {
+  escalationId: string;
+  companyId: string;
+  escalationType?: EscalationType;
+  severity: EscalationSeverity;
+  reason: string;
+  description: string;
+  revenueAtRiskUGX?: number;
+  affectedAccount?: string;
+  affectedTerritory?: string;
+  affectedInitiativeId?: string;
+  owner: {
+    id: string;
+    name: string;
+    role: UserRole;
+  };
+  requiredDecision: string;
+  recommendedDeadline: string;
+  triggeredAt: string;
+  status: EscalationStatus;
+  acknowledgedBy?: {
+    id: string;
+    name: string;
+    role: UserRole;
+    timestamp: string;
+  };
+  resolutionNotes?: string;
+}
+
+export type ApprovalActionType =
+  | 'PRICING_CONCESSION'
+  | 'MAJOR_ACCOUNT_COMMITMENT'
+  | 'BULK_CUSTOMER_CAMPAIGN'
+  | 'STRATEGIC_ACCOUNT_OVERRIDE'
+  | 'LARGE_COMMERCIAL_COMMITMENT'
+  | 'TERRITORY_WIDE_INTERVENTION';
+
+export interface ApprovalRequest {
+  requestId: string;
+  initiativeId: string;
+  companyId: string;
+  type: ApprovalActionType;
+  title: string;
+  financialCommitmentUGX: number;
+  rationale: string;
+  requiredRole?: UserRole;
+  requestedBy: {
+    id: string;
+    name: string;
+    role: UserRole;
+    timestamp: string;
+  };
+  status: 'PENDING' | 'APPROVED' | 'REJECTED';
+  reviewedBy?: {
+    id: string;
+    name: string;
+    role: UserRole;
+    timestamp: string;
+  };
+  reviewNotes?: string;
+}
+
+export interface AIExecutiveExecutionAdvisorBrief {
+  companyId: string;
+  executiveSummary: string;
+  prioritySequencing: Array<{
+    rank: number;
+    initiativeTitle: string;
+    timing: string;
+    rationale: string;
+  }>;
+  criticalRisksAndBlockers: Array<{
+    risk: string;
+    affectedInitiative: string;
+    mitigationStep: string;
+  }>;
+  managementAttentionAreas: string[];
+  commercialImpactSummary: {
+    totalExpectedRevenueImpactUGX: number;
+    totalRevenueAtRiskUGX: number;
+    expectedRealizationConfidencePercent: number;
+  };
+  recommendedDecisions: Array<{
+    decision: string;
+    requiredRole: UserRole;
+    urgency: 'IMMEDIATE' | 'THIS_WEEK' | 'THIS_MONTH';
+  }>;
+  recommendedInterventions: Array<{
+    title: string;
+    action?: string;
+    rationale?: string;
+    priority?: StrategicInitiativePriority;
+    owner?: string;
+    expectedImpactUGX: number;
+  }>;
+  claims: Array<{
+    tag: string;
+    type?: EpistemicClassification;
+    statement: string;
+    groundingEvidence?: string;
+  }>;
+  isAdvisory: true;
+  isGrounded: boolean;
+  confidence: number;
+  insufficientEvidence: boolean;
+  generatedAt: string;
+}
+
+export interface CommercialExecutionReport {
+  companyId: string;
+  generatedAt: string;
+  reconciliation: {
+    authoritativeWonRevenueUGX: number;
+    totalExpectedExecutionImpactUGX: number;
+    totalRealizedExecutionImpactUGX: number;
+    isFinancialInvariantPreserved: boolean;
+  };
+  actionQueue: ExecutiveActionQueueItem[];
+  initiatives: StrategicInitiative[];
+  performance: InitiativePerformanceAnalysis;
+  escalations: ManagementEscalation[];
+  pendingApprovals: ApprovalRequest[];
+  advisorBrief?: AIExecutiveExecutionAdvisorBrief;
+}
 

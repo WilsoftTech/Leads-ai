@@ -43,6 +43,8 @@ import { SalesPerformanceModule } from './components/analytics/SalesPerformanceM
 import { ControlledExperimentationModule } from './components/experiments/ControlledExperimentationModule';
 import { KnowledgeModule } from './components/knowledge/KnowledgeModule';
 import { RevenueForecastingModule } from './components/forecast/RevenueForecastingModule';
+import { CustomerRetentionModule } from './components/retention/CustomerRetentionModule';
+import { CommercialStrategyModule } from './components/strategy/CommercialStrategyModule';
 import { ModulePlaceholder } from './components/placeholders/ModulePlaceholder';
 import { AuthView } from './components/auth/AuthView';
 import { ErrorBoundary } from './components/ui/ErrorBoundary';
@@ -1046,6 +1048,14 @@ export default function App() {
 
             {activeTab === 'forecast' && (
               <RevenueForecastingModule currentUser={currentUser} />
+            )}
+
+            {activeTab === 'retention' && (
+              <CustomerRetentionModule currentUser={currentUser} />
+            )}
+
+            {activeTab === 'strategy' && (
+              <CommercialStrategyModule currentUser={currentUser} />
             )}
 
             {activeTab === 'settings' && (

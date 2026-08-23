@@ -37,6 +37,7 @@ export function getInMemoryOpportunities(): Opportunity[] {
 }
 
 export interface GetOpportunitiesParams {
+  companyId?: string;
   search?: string;
   stage?: string;
   pipelineStage?: string;
@@ -121,6 +122,12 @@ export async function getOpportunities(params: GetOpportunitiesParams = {}): Pro
   // Try Prisma DB
   try {
     const whereClause: any = {};
+
+    if (params.companyId) {
+      whereClause.lead = {
+        companyId: params.companyId,
+      };
+    }
 
     // Scoping for Sales Reps
     if (userRole === 'SALES_REP' && currentUserId) {
@@ -238,6 +245,10 @@ export async function getOpportunities(params: GetOpportunitiesParams = {}): Pro
 
   // Filter in-memory opportunities
   let list = [...inMemoryOpportunities];
+
+  if (params.companyId) {
+    list = list.filter((o) => (o.companyId ? o.companyId === params.companyId : params.companyId === 'comp_boona_fm_default'));
+  }
 
   // RBAC scope for Sales Reps
   if (userRole === 'SALES_REP' && currentUserId) {

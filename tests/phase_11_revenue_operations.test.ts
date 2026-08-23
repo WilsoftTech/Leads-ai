@@ -206,7 +206,7 @@ describe('Phase 11: Revenue Operations Automation & Intelligent Follow-Up Test S
       expect(negotiationAction.recommendedAction).toBe('CALL');
       expect(negotiationAction.urgency).toBe('URGENT');
       expect(negotiationAction.isAdvisory).toBe(true);
-      expect(negotiationAction.epistemicClassification).toBe('[RECOMMENDATION]');
+      expect(negotiationAction.epistemicClassification).toBe('RECOMMENDATION');
       expect(negotiationAction.expectedCommercialObjective).toContain('Confirm contract terms');
     });
 

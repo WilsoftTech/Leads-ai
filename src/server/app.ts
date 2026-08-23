@@ -14,6 +14,9 @@ import { experimentsRouter } from './routes/experiments.router';
 import { knowledgeRouter } from './routes/knowledge.router';
 import { forecastRouter } from './routes/forecast.router';
 import { automationRouter } from './routes/automation.router';
+import { retentionRouter } from './routes/retention.router';
+import { economicsRouter } from './routes/economics.router';
+import { strategyRouter } from './routes/strategy.router';
 import { authMiddleware } from './auth/authMiddleware';
 
 export function createExpressApp(): Express {
@@ -42,6 +45,9 @@ export function createExpressApp(): Express {
   app.use('/api/automation', automationRouter);
   app.use('/api/revenue-operations', automationRouter);
   app.use('/api/follow-ups', automationRouter);
+  app.use('/api/retention', retentionRouter);
+  app.use('/api/economics', economicsRouter);
+  app.use('/api/strategy', strategyRouter);
 
   // Catch unhandled API routes with clean JSON error
   app.all('/api/*', (req, res) => {

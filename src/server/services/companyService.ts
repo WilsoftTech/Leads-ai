@@ -3,7 +3,7 @@ import { Company, LeadStatus } from '../../types';
 import { INITIAL_COMPANIES, INITIAL_CONTACTS, INITIAL_LEADS, normalizeCompanyName } from '../../data/mockData';
 
 // In-memory store fallback for offline/test environments
-let inMemoryCompanies: Company[] = JSON.parse(JSON.stringify(INITIAL_COMPANIES));
+export let inMemoryCompanies: Company[] = JSON.parse(JSON.stringify(INITIAL_COMPANIES));
 
 export interface GetCompaniesParams {
   search?: string;

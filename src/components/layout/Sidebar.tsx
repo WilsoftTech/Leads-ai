@@ -14,7 +14,9 @@ import {
   FlaskConical,
   BookOpen,
   Settings, 
-  Radio
+  Radio,
+  Repeat,
+  TrendingUp
 } from 'lucide-react';
 import { ActiveTab } from '../../types';
 
@@ -97,6 +99,20 @@ export const Sidebar: React.FC<SidebarProps> = ({
       label: 'Revenue Forecasting', 
       icon: BarChart3,
       badge: 'Phase 10',
+      badgeColor: 'bg-indigo-100 text-indigo-800'
+    },
+    { 
+      id: 'retention' as ActiveTab, 
+      label: 'Retention & Economics', 
+      icon: Repeat,
+      badge: 'Phase 13',
+      badgeColor: 'bg-emerald-100 text-emerald-800'
+    },
+    { 
+      id: 'strategy' as ActiveTab, 
+      label: 'Portfolio Strategy', 
+      icon: TrendingUp,
+      badge: 'Phase 14',
       badgeColor: 'bg-indigo-100 text-indigo-800'
     },
     { id: 'settings' as ActiveTab, label: 'Settings & Rates', icon: Settings },
