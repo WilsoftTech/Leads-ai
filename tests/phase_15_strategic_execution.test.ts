@@ -386,7 +386,13 @@ describe('Phase 15: Strategic Portfolio Execution & Executive Action Management'
       {
         customerId: 'cust_01',
         customerName: 'High Risk Tea Estate',
+        companyId: 'comp_boona_fm_default',
+        companyName: 'High Risk Tea Estate',
+        industry: 'Agriculture',
         district: 'Bushenyi',
+        region: 'Western Uganda',
+        assignedUserId: 'usr_01',
+        assignedSalesperson: 'Willis',
         primaryProduct: 'SPOT_AD',
         tier: 'CORE',
         salesRepId: 'usr_01',
@@ -397,11 +403,17 @@ describe('Phase 15: Strategic Portfolio Execution & Executive Action Management'
         churnRisk: 'HIGH',
         currentHealthScore: 35,
         clv: { estimatedCLV_UGX: 30_000_000 } as any,
-      },
+      } as any,
       {
         customerId: 'cust_02',
         customerName: 'Expansion Dairy Union',
+        companyId: 'comp_boona_fm_default',
+        companyName: 'Expansion Dairy Union',
+        industry: 'Agriculture',
         district: 'Mbarara',
+        region: 'Western Uganda',
+        assignedUserId: 'usr_02',
+        assignedSalesperson: 'Daphine',
         primaryProduct: 'TALKSHOW_FEATURE',
         tier: 'GROWTH',
         salesRepId: 'usr_02',
@@ -412,7 +424,7 @@ describe('Phase 15: Strategic Portfolio Execution & Executive Action Management'
         churnRisk: 'LOW',
         currentHealthScore: 85,
         clv: { estimatedCLV_UGX: 45_000_000 } as any,
-      },
+      } as any,
     ];
 
     const mockInitiatives: StrategicInitiative[] = inMemoryStrategicExecutionInitiatives;
@@ -431,7 +443,13 @@ describe('Phase 15: Strategic Portfolio Execution & Executive Action Management'
       {
         customerId: 'cust_01',
         customerName: 'Kigezi Highlands Hospital',
+        companyId: 'comp_boona_fm_default',
+        companyName: 'Kigezi Highlands Hospital',
+        industry: 'Healthcare',
         district: 'Kabale',
+        region: 'Western Uganda',
+        assignedUserId: 'usr_01',
+        assignedSalesperson: 'Willis',
         primaryProduct: 'NEWS_BULLETIN_SPONSORSHIP',
         tier: 'KEY_ACCOUNT',
         salesRepId: 'usr_01',
@@ -441,7 +459,7 @@ describe('Phase 15: Strategic Portfolio Execution & Executive Action Management'
         churnRisk: 'CRITICAL',
         currentHealthScore: 25,
         clv: { estimatedCLV_UGX: 60_000_000 } as any,
-      },
+      } as any,
     ];
 
     const queue = generateExecutiveActionQueue('comp_boona_fm_default', mockProfiles, []);

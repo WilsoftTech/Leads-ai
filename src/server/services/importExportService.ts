@@ -331,7 +331,7 @@ export async function commitCsvImport(
           status: 'NEW',
           pipelineStage: 'NEW',
           estimatedOpportunityUGX: Number(d.estimatedValue) || 3500000,
-          advertisingObjective: d.advertisingObjective || 'Western Uganda Radio campaign on Boona 92.9 FM',
+          advertisingObjective: d.advertisingObjective || 'Western Uganda Radio campaign on Boona 91.8 FM',
           advertisingTrigger: d.advertisingTrigger || 'Seasonal promotion',
           notes: d.notes || 'Imported via CSV',
           assignedUserId: options.assignedUserId || 'demo_user_rep_1',

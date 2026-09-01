@@ -320,3 +320,15 @@ The Opportunity Radar acts as the real-time operational engine for Boona FM sale
 - Closed-Won Revenue $\equiv \sum \text{Territory Won} \equiv \sum \text{Product Won}$.
 - Zero floating-point drift: all monetary values stored and calculated with whole UGX integer precision.
 
+---
+
+## 8. Phase 16 Executive Command Center & Commercial Decision Automation Architecture
+
+### 8.1 Unified Orchestration & Decision Layer
+The Executive Command Center provides a single pane of glass aggregating all 15 operational sub-systems:
+- **Zero Duplication**: Consumes outputs from Opportunity Radar, Customer Retention, Unit Economics, Strategic Portfolio, Strategic Execution, and Revenue Forecasting.
+- **Deterministic Commercial Health Index (0–100)**: Formulated across 7 weighted dimensions (Revenue Attainment 25%, Forecast Confidence 20%, Pipeline Health 15%, Retention Stability 15%, Strategic Accounts 10%, Sales Execution 10%, Strategic Initiatives 5%).
+- **Prioritized Commercial Action Queue**: Ranks actions deterministically across domains with clear safety tiers (`INFORMATION_ONLY`, `RECOMMENDATION`, `SAFE_AUTOMATION`, `APPROVAL_REQUIRED`).
+- **Advisory AI Executive Command Brief**: Strictly non-mutating, grounded synthesis with explicit epistemic claims tags (`[FACT]`, `[OBSERVATION]`, `[INFERENCE]`, `[RECOMMENDATION]`).
+- **Immutable Snapshots**: Captures point-in-time commercial state with deterministic period variance tracking.
+

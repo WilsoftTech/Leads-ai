@@ -16,9 +16,13 @@ import {
   Settings, 
   Radio,
   Repeat,
-  TrendingUp
+  TrendingUp,
+  ShieldCheck,
+  Target,
+  Zap
 } from 'lucide-react';
 import { ActiveTab } from '../../types';
+
 
 interface SidebarProps {
   activeTab: ActiveTab;
@@ -115,7 +119,29 @@ export const Sidebar: React.FC<SidebarProps> = ({
       badge: 'Phase 14',
       badgeColor: 'bg-indigo-100 text-indigo-800'
     },
+    { 
+      id: 'command-center' as ActiveTab, 
+      label: 'Executive Command Center', 
+      icon: ShieldCheck,
+      badge: 'Phase 16',
+      badgeColor: 'bg-indigo-600 text-white'
+    },
+    { 
+      id: 'planning' as ActiveTab, 
+      label: 'Commercial Planning', 
+      icon: Target,
+      badge: 'Phase 17',
+      badgeColor: 'bg-emerald-600 text-white'
+    },
+    { 
+      id: 'execution' as ActiveTab, 
+      label: 'Commercial Execution', 
+      icon: Zap,
+      badge: 'Phase 18',
+      badgeColor: 'bg-orange-600 text-white'
+    },
     { id: 'settings' as ActiveTab, label: 'Settings & Rates', icon: Settings },
+
   ];
 
   return (
@@ -143,7 +169,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <div>
               <div className="flex items-center gap-1.5">
                 <h1 className="font-bold text-base tracking-tight text-slate-900 leading-none">BOONA AI</h1>
-                <span className="text-[10px] bg-orange-100 text-orange-700 px-1.5 py-0.5 rounded font-bold">92.9 FM</span>
+                <span className="text-[10px] bg-orange-100 text-orange-700 px-1.5 py-0.5 rounded font-bold">91.8 FM</span>
               </div>
               <p className="text-[11px] text-slate-400 font-medium mt-0.5">Western Uganda Sales AI</p>
             </div>

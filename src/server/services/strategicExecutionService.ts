@@ -410,10 +410,12 @@ function releaseInitiativeMutex(): void {
 // =========================================================
 
 export function safeUgxAmount(val: any): number {
-  if (typeof val !== 'number' || isNaN(val) || !isFinite(val)) {
+  if (val === null || val === undefined) return 0;
+  const num = typeof val === 'string' ? parseFloat(val) : val;
+  if (typeof num !== 'number' || isNaN(num) || !isFinite(num)) {
     return 0;
   }
-  return Math.max(0, Math.round(val));
+  return Math.max(0, Math.round(num));
 }
 
 export function safeBoundedPercent(val: any): number {
@@ -1019,6 +1021,8 @@ export function generateExecutiveActionQueue(
 /**
  * Computes execution metrics and ROI tracking while preserving financial invariants
  */
+export const computeExecutionTrackingMetrics = calculateExecutionMetrics;
+
 export function calculateExecutionMetrics(
   initiatives: StrategicInitiative[],
   authoritativeWonRevenueUGX: number
@@ -1126,6 +1130,7 @@ export function analyzeInitiativePerformance(
   const evaluatedCount = initiatives.length;
   const completedCount = metrics.completedActionsCount;
   const activeCount = initiatives.filter((i) => !['COMPLETED', 'CANCELLED', 'REJECTED'].includes(i.status)).length;
+  const blockedCount = initiatives.filter((i) => i.status === 'BLOCKED').length;
   const totalExpectedRevenueImpactUGX = initiatives.reduce(
     (sum, i) => sum + safeUgxAmount(i.expectedRevenueImpactUGX ?? i.expectedIncrementalRevenueUGX),
     0
@@ -1600,7 +1605,7 @@ export async function getStrategicExecutionInitiatives(companyId: string): Promi
 
   // Fallback to in-memory store
   return inMemoryStrategicExecutionInitiatives.filter(
-    (item) => !item.companyId || item.companyId === companyId || item.companyId === 'comp_boona_fm_default'
+    (item) => item.companyId === companyId
   );
 }
 
@@ -1734,6 +1739,11 @@ export async function transitionStrategicExecutionInitiative(
 
     if (!existing) {
       throw new Error(`Strategic Initiative with ID '${initiativeId}' not found.`);
+    }
+
+    // Idempotent: already in target state
+    if (existing.status === targetState) {
+      return existing;
     }
 
     // Validate state transition & permissions

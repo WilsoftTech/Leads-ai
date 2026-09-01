@@ -104,3 +104,19 @@ Every state-altering commercial action creates an immutable `AuditLog` entry:
 - AI endpoints are mathematically incapable of modifying, deleting, or inserting records into the CRM database.
 - Prompt contexts are sanitized: zero internal API secrets, database connection strings, or authorization headers are passed to LLMs.
 
+---
+
+## 7. Executive Command Center Security & RBAC (Phase 16)
+
+### 7.1 Multi-Tiered Executive RBAC Matrix
+- **`SALES_REP`**: Permitted read-only access to high-level commercial health index, own scorecard metrics, own pipeline risks, and rep-scoped action queue items. Cannot trigger or create historical snapshots (HTTP 403).
+- **`SALES_MANAGER`**: Station-wide visibility into team quotas, pipeline risks, retention queue, strategic accounts, territory breakdowns, action prioritization, and historical snapshot capture.
+- **`ADMIN`**: Full station-wide administrative access including cross-module orchestration, snapshot management, and system-wide advisory brief generation.
+
+### 7.2 Epistemic AI Advisory & Non-Mutation Invariants
+- All AI briefings (`generateAIExecutiveCommandBrief`) are marked `isAdvisory: true` and `isGrounded: true`.
+- Claims are strictly tagged as `[FACT]`, `[OBSERVATION]`, `[INFERENCE]`, or `[RECOMMENDATION]`.
+- Output is validated via Zod schemas. LLM failure gracefully degrades to a deterministic structured fallback.
+- Read operations never mutate underlying CRM entities, revenue ledgers, or quotas.
+
+

@@ -298,7 +298,7 @@ export const SalesQueueView: React.FC<SalesQueueViewProps> = ({
     } else if (action === 'FOLLOW_UP') {
       if (lead.phone) {
         const cleanPhone = lead.phone.replace(/[^0-9]/g, '');
-        const msg = encodeURIComponent(`Agandi from Boona 92.9 FM! Following up on our radio campaign discussion for ${lead.companyName}.`);
+        const msg = encodeURIComponent(`Agandi from Boona 91.8 FM! Following up on our radio campaign discussion for ${lead.companyName}.`);
         window.open(`https://wa.me/${cleanPhone}?text=${msg}`, '_blank');
       } else {
         onOpenPitchModal(lead);

@@ -73,7 +73,7 @@ export const AuthView: React.FC<AuthViewProps> = ({ onLoginSuccess }) => {
           <div className="flex items-center justify-center gap-2">
             <h1 className="text-2xl font-black text-slate-900 tracking-tight">BOONA SALES AI</h1>
             <span className="bg-orange-100 text-orange-800 text-xs font-black px-2 py-0.5 rounded-md">
-              92.9 FM
+              91.8 FM
             </span>
           </div>
           <p className="text-xs text-slate-500 font-medium">
@@ -236,7 +236,7 @@ export const AuthView: React.FC<AuthViewProps> = ({ onLoginSuccess }) => {
         {/* Regional Footer Context */}
         <div className="text-center text-xs text-slate-400 space-y-1">
           <p>Broadcasting to Bushenyi, Mbarara, Sheema, Ntungamo, Rubirizi & Mitooma</p>
-          <p className="text-[10px]">Boona FM 92.9 • Phase 1 Foundation Active</p>
+          <p className="text-[10px]">Boona FM 91.8 • Phase 1 Foundation Active</p>
         </div>
       </div>
     </div>

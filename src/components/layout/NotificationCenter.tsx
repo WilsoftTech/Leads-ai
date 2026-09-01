@@ -23,7 +23,7 @@ export const NotificationCenter: React.FC = () => {
     },
     {
       id: 'notif_2',
-      title: 'Boona FM 92.9 Rate Card',
+      title: 'Boona FM 91.8 Rate Card',
       message: 'Base spot rate loaded: UGX 45,000 / 30s prime slot.',
       time: '10m ago',
       type: 'info',
@@ -120,7 +120,7 @@ export const NotificationCenter: React.FC = () => {
 
           <div className="p-2 border-t border-slate-100 text-center">
             <span className="text-[10px] text-slate-400 font-medium">
-              Boona FM 92.9 Broadcast Sales Dispatch
+              Boona FM 91.8 Broadcast Sales Dispatch
             </span>
           </div>
         </div>

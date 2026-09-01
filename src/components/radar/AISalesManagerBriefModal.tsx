@@ -56,7 +56,7 @@ export const AISalesManagerBriefModal: React.FC<AISalesManagerBriefModalProps> =
                 </span>
               </div>
               <p className="text-xs text-indigo-200 mt-0.5">
-                Strategic commercial guidance for Boona 92.9 FM Western Uganda operations
+                Strategic commercial guidance for Boona 91.8 FM Western Uganda operations
               </p>
             </div>
           </div>

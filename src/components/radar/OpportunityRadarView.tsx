@@ -478,7 +478,7 @@ export const OpportunityRadarView: React.FC<OpportunityRadarViewProps> = ({
                 </span>
               </div>
               <p className="text-xs text-slate-500 mt-1">
-                Deterministic commercial pipeline prioritization & daily sales execution advisory for Boona 92.9 FM.
+                Deterministic commercial pipeline prioritization & daily sales execution advisory for Boona 91.8 FM.
               </p>
             </div>
           </div>

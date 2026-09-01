@@ -552,9 +552,10 @@ strategyRouter.post('/initiatives/:id/approve', requireAuth, async (req: Authent
 
     res.json({ success: true, data: updated });
   } catch (error: any) {
-    if (error instanceof AuthorizationError) return res.status(403).json({ error: 'Forbidden', message: error.message });
+    if (error instanceof AuthorizationError || error.message.includes('Unauthorized') || error.message.includes('permission')) return res.status(403).json({ error: 'Forbidden', message: error.message });
     if (error.message.includes('not found')) return res.status(404).json({ error: 'NotFound', message: error.message });
-    if (error instanceof StateTransitionError) return res.status(400).json({ error: 'BadRequest', message: error.message });
+    if (error instanceof StateTransitionError || error.message.includes('Invalid') || error.message.includes('terminal')) return res.status(400).json({ error: 'BadRequest', message: error.message });
+    if (error instanceof DatabaseUnavailableError) return res.status(503).json({ error: 'ServiceUnavailable', message: error.message });
     res.status(500).json({ error: 'InternalError', message: error.message });
   }
 });
@@ -577,9 +578,10 @@ strategyRouter.post('/initiatives/:id/reject', requireAuth, async (req: Authenti
 
     res.json({ success: true, data: updated });
   } catch (error: any) {
-    if (error instanceof AuthorizationError) return res.status(403).json({ error: 'Forbidden', message: error.message });
+    if (error instanceof AuthorizationError || error.message.includes('Unauthorized') || error.message.includes('permission')) return res.status(403).json({ error: 'Forbidden', message: error.message });
     if (error.message.includes('not found')) return res.status(404).json({ error: 'NotFound', message: error.message });
-    if (error instanceof StateTransitionError) return res.status(400).json({ error: 'BadRequest', message: error.message });
+    if (error instanceof StateTransitionError || error.message.includes('Invalid') || error.message.includes('terminal')) return res.status(400).json({ error: 'BadRequest', message: error.message });
+    if (error instanceof DatabaseUnavailableError) return res.status(503).json({ error: 'ServiceUnavailable', message: error.message });
     res.status(500).json({ error: 'InternalError', message: error.message });
   }
 });
@@ -602,9 +604,10 @@ strategyRouter.post('/initiatives/:id/start', requireAuth, async (req: Authentic
 
     res.json({ success: true, data: updated });
   } catch (error: any) {
-    if (error instanceof AuthorizationError) return res.status(403).json({ error: 'Forbidden', message: error.message });
+    if (error instanceof AuthorizationError || error.message.includes('Unauthorized') || error.message.includes('permission')) return res.status(403).json({ error: 'Forbidden', message: error.message });
     if (error.message.includes('not found')) return res.status(404).json({ error: 'NotFound', message: error.message });
-    if (error instanceof StateTransitionError) return res.status(400).json({ error: 'BadRequest', message: error.message });
+    if (error instanceof StateTransitionError || error.message.includes('Invalid') || error.message.includes('terminal')) return res.status(400).json({ error: 'BadRequest', message: error.message });
+    if (error instanceof DatabaseUnavailableError) return res.status(503).json({ error: 'ServiceUnavailable', message: error.message });
     res.status(500).json({ error: 'InternalError', message: error.message });
   }
 });
@@ -627,9 +630,10 @@ strategyRouter.post('/initiatives/:id/block', requireAuth, async (req: Authentic
 
     res.json({ success: true, data: updated });
   } catch (error: any) {
-    if (error instanceof AuthorizationError) return res.status(403).json({ error: 'Forbidden', message: error.message });
+    if (error instanceof AuthorizationError || error.message.includes('Unauthorized') || error.message.includes('permission')) return res.status(403).json({ error: 'Forbidden', message: error.message });
     if (error.message.includes('not found')) return res.status(404).json({ error: 'NotFound', message: error.message });
-    if (error instanceof StateTransitionError) return res.status(400).json({ error: 'BadRequest', message: error.message });
+    if (error instanceof StateTransitionError || error.message.includes('Invalid') || error.message.includes('terminal')) return res.status(400).json({ error: 'BadRequest', message: error.message });
+    if (error instanceof DatabaseUnavailableError) return res.status(503).json({ error: 'ServiceUnavailable', message: error.message });
     res.status(500).json({ error: 'InternalError', message: error.message });
   }
 });
@@ -653,9 +657,10 @@ strategyRouter.post('/initiatives/:id/complete', requireAuth, async (req: Authen
 
     res.json({ success: true, data: updated });
   } catch (error: any) {
-    if (error instanceof AuthorizationError) return res.status(403).json({ error: 'Forbidden', message: error.message });
+    if (error instanceof AuthorizationError || error.message.includes('Unauthorized') || error.message.includes('permission')) return res.status(403).json({ error: 'Forbidden', message: error.message });
     if (error.message.includes('not found')) return res.status(404).json({ error: 'NotFound', message: error.message });
-    if (error instanceof StateTransitionError) return res.status(400).json({ error: 'BadRequest', message: error.message });
+    if (error instanceof StateTransitionError || error.message.includes('Invalid') || error.message.includes('terminal')) return res.status(400).json({ error: 'BadRequest', message: error.message });
+    if (error instanceof DatabaseUnavailableError) return res.status(503).json({ error: 'ServiceUnavailable', message: error.message });
     res.status(500).json({ error: 'InternalError', message: error.message });
   }
 });

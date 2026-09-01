@@ -1384,7 +1384,7 @@ export async function generateAICustomerAdvisorBrief(params: {
     renewalStrategy: {
       keyObjective: `Secure 12-month renewal contract for ${profile.companyName} at or above UGX ${profile.currentContractValueUGX.toLocaleString()}`,
       talkingPoints: [
-        `Highlight previous campaign broadcast consistency on 92.9 Boona FM across ${profile.district}.`,
+        `Highlight previous campaign broadcast consistency on 91.8 Boona FM across ${profile.district}.`,
         `Demonstrate sustained listener engagement in Western Uganda agricultural corridors.`,
         `Propose multi-quarter rate protection incentive for early contract signing.`,
       ],

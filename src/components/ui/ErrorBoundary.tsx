@@ -73,7 +73,7 @@ export class ErrorBoundary extends Component<Props, State> {
 
             <div className="pt-2 flex items-center justify-center gap-1.5 text-[11px] text-slate-400">
               <Radio className="w-3.5 h-3.5 text-orange-600" />
-              <span>Boona FM 92.9 Sales Intelligence Core</span>
+              <span>Boona FM 91.8 Sales Intelligence Core</span>
             </div>
           </div>
         </div>

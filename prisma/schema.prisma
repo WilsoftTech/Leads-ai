@@ -511,3 +511,176 @@ model ForecastSnapshotRecord {
   @@index([forecastPeriod])
   @@map("forecast_snapshots")
 }
+
+// ---------------------------------------------------------
+// 6. Phase 16 Executive Command Center Snapshots
+// ---------------------------------------------------------
+model ExecutiveSnapshotRecord {
+  id                                  String   @id @default(cuid())
+  companyId                           String   @default("comp_boona_fm_default")
+  snapshotDate                        DateTime @default(now())
+  period                              String   @default("THIS_MONTH")
+  commercialHealthScore               Float    @default(75.0)
+  commercialHealthClassification      String   @default("HEALTHY")
+  actualClosedWonRevenueUGX           BigInt   @default(0)
+  quotaUGX                            BigInt   @default(0)
+  attainmentPercentage                Float    @default(0.0)
+  forecastRevenueUGX                  BigInt   @default(0)
+  pipelineValueUGX                    BigInt   @default(0)
+  revenueAtRiskUGX                    BigInt   @default(0)
+  retentionExposureUGX                BigInt   @default(0)
+  strategicPortfolioConcentrationHHI  Float    @default(0.0)
+  actionBacklogCount                  Int      @default(0)
+  createdByUserId                     String?
+  createdByName                       String?
+  notes                               String?  @db.Text
+  snapshotPayload                     Json?
+  createdAt                           DateTime @default(now())
+
+  @@index([companyId])
+  @@index([companyId, snapshotDate])
+  @@index([period])
+  @@map("executive_snapshots")
+}
+
+// ---------------------------------------------------------
+// 7. Phase 18 Commercial Execution & Plan-to-Revenue Automation
+// ---------------------------------------------------------
+model CommercialExecutionPlanRecord {
+  id                   String   @id @default(cuid())
+  companyId            String   @default("comp_boona_fm_default")
+  planningPeriod       String   @default("THIS_MONTH")
+  sourcePlanId         String?
+  sourceSnapshotId     String?
+  status               String   @default("DRAFT") // DRAFT, SUBMITTED, APPROVED, ACTIVE, PAUSED, COMPLETED, CANCELLED
+  ownerId              String
+  ownerName            String
+  targetRevenueUGX     BigInt   @default(0)
+  realizedRevenueUGX   BigInt   @default(0)
+  remainingUGX         BigInt   @default(0)
+  pacingPercent        Float    @default(0.0)
+  version              Int      @default(1)
+  executionStart       DateTime?
+  executionEnd         DateTime?
+  approvalMetadata     Json?
+  notes                String?  @db.Text
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  commitments          ExecutionCommitmentRecord[]
+  tasks                ExecutionTaskRecord[]
+
+  @@index([companyId])
+  @@index([companyId, status])
+  @@index([planningPeriod])
+  @@map("commercial_execution_plans")
+}
+
+model ExecutionCommitmentRecord {
+  id                      String   @id @default(cuid())
+  planId                  String
+  companyId               String   @default("comp_boona_fm_default")
+  commitmentType          String   // SALESPERSON, TERRITORY, PRODUCT, STRATEGIC_ACCOUNT
+  entityId                String
+  entityName              String
+  targetUGX               BigInt   @default(0)
+  realizedUGX             BigInt   @default(0)
+  remainingUGX            BigInt   @default(0)
+  pipelineContributionUGX BigInt   @default(0)
+  activityRequirement     Json?
+  progressPercent         Float    @default(0.0)
+  pacingPercent           Float    @default(0.0)
+  varianceUGX             BigInt   @default(0)
+  status                  String   @default("ON_TRACK") // ON_TRACK, WATCH, BEHIND, CRITICAL, COMPLETED
+  duePeriod               String   @default("THIS_MONTH")
+  dueAt                   DateTime?
+  createdAt               DateTime @default(now())
+  updatedAt               DateTime @updatedAt
+
+  plan                    CommercialExecutionPlanRecord @relation(fields: [planId], references: [id], onDelete: Cascade)
+  tasks                   ExecutionTaskRecord[]
+
+  @@index([planId])
+  @@index([companyId, commitmentType])
+  @@index([entityId])
+  @@map("execution_commitments")
+}
+
+model ExecutionTaskRecord {
+  id                   String   @id @default(cuid())
+  planId               String
+  commitmentId         String?
+  companyId            String   @default("comp_boona_fm_default")
+  ownerId              String
+  ownerName            String
+  targetEntityId       String?
+  targetEntityType     String?  // LEAD, OPPORTUNITY, ACCOUNT, TERRITORY
+  targetEntityName     String?
+  taskType             String   // PROSPECTING, FOLLOW_UP, CALL, WHATSAPP, MEETING, SITE_VISIT, PROPOSAL, RENEWAL, EXPANSION, ACCOUNT_REVIEW, COLLECTION_OF_COMMERCIAL_REQUIREMENTS
+  title                String
+  description          String   @db.Text
+  dueDate              DateTime
+  priority             String   @default("NORMAL") // URGENT, HIGH, NORMAL, LOW
+  financialImpactUGX   BigInt   @default(0)
+  status               String   @default("PENDING") // PENDING, IN_PROGRESS, COMPLETED, CANCELLED, OVERDUE
+  safetyClassification String   @default("RECOMMENDATION") // INFORMATION_ONLY, RECOMMENDATION, SAFE_AUTOMATION, APPROVAL_REQUIRED
+  completedAt          DateTime?
+  completedByUserId    String?
+  escalationStatus     String   @default("NONE") // NONE, PENDING, ESCALATED, RESOLVED
+  auditMetadata        Json?
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  plan                 CommercialExecutionPlanRecord @relation(fields: [planId], references: [id], onDelete: Cascade)
+  commitment           ExecutionCommitmentRecord?    @relation(fields: [commitmentId], references: [id], onDelete: SetNull)
+
+  @@index([planId])
+  @@index([ownerId, status])
+  @@index([companyId, taskType])
+  @@index([dueDate])
+  @@map("execution_tasks")
+}
+
+model ExecutionVarianceRecord {
+  id                   String   @id @default(cuid())
+  planId               String
+  companyId            String   @default("comp_boona_fm_default")
+  ruleId               String
+  varianceType         String   // TARGET_MISSED, REVENUE_PACING_BEHIND, ACTIVITY_DEFICIT, etc.
+  severity             String   // CRITICAL, HIGH, MEDIUM, LOW
+  financialImpactUGX   BigInt   @default(0)
+  sourceEntity         String
+  description          String   @db.Text
+  recommendedAction    String   @db.Text
+  safetyClassification String   @default("RECOMMENDATION")
+  resolved             Boolean  @default(false)
+  detectedAt           DateTime @default(now())
+  resolvedAt           DateTime?
+
+  @@index([planId])
+  @@index([companyId, resolved])
+  @@map("execution_variances")
+}
+
+model ExecutionAuditLogRecord {
+  id             String   @id @default(cuid())
+  planId         String
+  companyId      String   @default("comp_boona_fm_default")
+  actorId        String
+  actorName      String
+  actorRole      String
+  action         String   // CREATE_PLAN, APPROVE_PLAN, ACTIVATE_PLAN, COMPLETE_TASK, OVERRIDE_TASK, ESCALATE, RESOLVE
+  entityType     String   // PLAN, COMMITMENT, TASK, VARIANCE, ESCALATION
+  entityId       String
+  previousState  Json?
+  newState       Json?
+  reason         String?  @db.Text
+  idempotencyKey String?
+  timestamp      DateTime @default(now())
+
+  @@index([planId])
+  @@index([companyId, entityType, entityId])
+  @@index([idempotencyKey])
+  @@map("execution_audit_logs")
+}
+

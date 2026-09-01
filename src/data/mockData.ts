@@ -370,7 +370,7 @@ function createInitialLead(
   repUserId: string = 'demo_user_rep_1'
 ): Lead {
   const trigger = 'Seasonal agricultural cycle & regional distribution expansion';
-  const objective = 'Promote commercial regional footprint and seasonal product awareness via Boona 92.9 FM';
+  const objective = 'Promote commercial regional footprint and seasonal product awareness via Boona 91.8 FM';
   const score = calculateDeterministicScore({
     companyName,
     industry,

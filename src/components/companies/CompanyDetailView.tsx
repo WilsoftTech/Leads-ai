@@ -322,7 +322,7 @@ export const CompanyDetailView: React.FC<CompanyDetailViewProps> = ({
             <div className="bg-white rounded-2xl p-8 text-center border border-slate-200">
               <Target className="w-10 h-10 text-slate-300 mx-auto mb-2" />
               <p className="text-sm font-semibold text-slate-700">No active leads for this company</p>
-              <p className="text-xs text-slate-500 mt-1">Open a new advertising opportunity on Boona 92.9 FM.</p>
+              <p className="text-xs text-slate-500 mt-1">Open a new advertising opportunity on Boona 91.8 FM.</p>
               <button
                 onClick={() => onAddLeadForCompany(company)}
                 className="mt-4 px-4 py-2 bg-orange-600 text-white rounded-xl text-xs font-semibold"

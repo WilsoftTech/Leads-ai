@@ -45,7 +45,11 @@ import { KnowledgeModule } from './components/knowledge/KnowledgeModule';
 import { RevenueForecastingModule } from './components/forecast/RevenueForecastingModule';
 import { CustomerRetentionModule } from './components/retention/CustomerRetentionModule';
 import { CommercialStrategyModule } from './components/strategy/CommercialStrategyModule';
+import { ExecutiveCommandCenterModule } from './components/commandCenter/ExecutiveCommandCenterModule';
+import { CommercialPlanningModule } from './components/planning/CommercialPlanningModule';
+import { CommercialExecutionModule } from './components/execution/CommercialExecutionModule';
 import { ModulePlaceholder } from './components/placeholders/ModulePlaceholder';
+
 import { AuthView } from './components/auth/AuthView';
 import { ErrorBoundary } from './components/ui/ErrorBoundary';
 import { LoadingState } from './components/ui/LoadingState';
@@ -514,7 +518,7 @@ export default function App() {
       },
       estimatedOpportunityUGX: newLead.estimatedOpportunityUGX || 3500000,
       assignedSalesperson: newLead.assignedSalesperson || currentUser?.name || 'Willis K.',
-      advertisingObjective: newLead.advertisingObjective || 'Boona 92.9 FM Radio spot campaign',
+      advertisingObjective: newLead.advertisingObjective || 'Boona 91.8 FM Radio spot campaign',
       advertisingTrigger: newLead.advertisingTrigger || 'Commercial promotion',
       notes: newLead.notes || 'Created via CRM Lead Desk',
       contacts: newLead.contacts || [],
@@ -1058,9 +1062,30 @@ export default function App() {
               <CommercialStrategyModule currentUser={currentUser} />
             )}
 
+            {(activeTab === 'command-center' || activeTab === 'executive') && (
+              <ExecutiveCommandCenterModule
+                currentUser={currentUser}
+                onNavigateTab={(tab) => setActiveTab(tab as any)}
+              />
+            )}
+
+            {activeTab === 'planning' && (
+              <CommercialPlanningModule
+                currentUser={currentUser}
+                onNavigateTab={(tab) => setActiveTab(tab as any)}
+              />
+            )}
+
+            {activeTab === 'execution' && (
+              <CommercialExecutionModule
+                currentUser={currentUser}
+              />
+            )}
+
             {activeTab === 'settings' && (
               <SettingsModule />
             )}
+
           </main>
         </div>
 

@@ -133,7 +133,7 @@ export const ProposalModule: React.FC<ProposalModuleProps> = ({
       {/* Top Banner */}
       <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h3 className="font-bold text-slate-900 text-base">Boona FM 92.9 Rate & Quotation Studio</h3>
+          <h3 className="font-bold text-slate-900 text-base">Boona FM 91.8 Rate & Quotation Studio</h3>
           <p className="text-xs text-slate-500">Official broadcast packages with 18% Uganda VAT & compliance terms</p>
         </div>
 
@@ -341,7 +341,7 @@ export const ProposalModule: React.FC<ProposalModuleProps> = ({
                       B
                     </div>
                     <div>
-                      <h2 className="font-black text-xl text-slate-900 tracking-tight">BOONA FM 92.9</h2>
+                      <h2 className="font-black text-xl text-slate-900 tracking-tight">BOONA FM 91.8</h2>
                       <p className="text-xs text-slate-500">The Voice of Western Uganda • Commercial Radio Services</p>
                       <p className="text-[10px] text-slate-400">Mbarara • Bushenyi • Rukungiri • Kabale • Kasese</p>
                     </div>

@@ -54,7 +54,7 @@ export const Header: React.FC<HeaderProps> = ({
       case 'analytics':
         return { title: 'Commercial Analytics Cockpit', subtitle: 'Quota Tracking, Daypart Yield & Rep Performance' };
       case 'settings':
-        return { title: 'Station Configuration', subtitle: 'Boona FM 92.9 Rate Cards & Scoring Thresholds' };
+        return { title: 'Station Configuration', subtitle: 'Boona FM 91.8 Rate Cards & Scoring Thresholds' };
       default:
         return { title: 'Boona Sales AI', subtitle: 'Western Uganda Broadcast Sales' };
     }

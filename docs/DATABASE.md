@@ -353,3 +353,43 @@ model Activity {
 - All radar metrics aggregate data via batched `Promise.all` fetching of active opportunities, leads, and activities.
 - In-memory aggregations for territory distribution, product mix, and pipeline health operate in $O(N)$ linear scans over the fetched set, completely avoiding nested database query roundtrips.
 
+---
+
+## 5. Phase 16 Executive Snapshot Persistence & Performance
+
+### 5.1 ExecutiveSnapshotRecord Model
+For long-term point-in-time trend reporting and variance analysis:
+
+```prisma
+model ExecutiveSnapshotRecord {
+  id                                  String   @id @default(cuid())
+  companyId                           String   @default("comp_boona_fm_default")
+  snapshotDate                        DateTime @default(now())
+  period                              String   @default("THIS_MONTH")
+  commercialHealthScore               Float
+  commercialHealthClassification      String
+  actualClosedWonRevenueUGX           BigInt
+  quotaUGX                            BigInt
+  attainmentPercentage                Float
+  forecastRevenueUGX                  BigInt
+  pipelineValueUGX                    BigInt
+  revenueAtRiskUGX                    BigInt
+  retentionExposureUGX                BigInt
+  strategicPortfolioConcentrationHHI  Float
+  actionBacklogCount                  Int
+  createdByUserId                     String?
+  createdByName                       String?
+  notes                               String?
+  snapshotPayload                     Json?
+  createdAt                           DateTime @default(now())
+
+  @@index([companyId, snapshotDate])
+  @@index([period])
+}
+```
+
+### 5.2 Immutable Snapshots & Variance Calculations
+- Once written, records in `ExecutiveSnapshotRecord` are never mutated or deleted.
+- Comparison between consecutive snapshots computes directional delta across Health, Attainment, Revenue, Pipeline, and Risk.
+
+

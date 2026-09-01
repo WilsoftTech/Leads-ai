@@ -18,7 +18,7 @@ export const SettingsModule: React.FC = () => {
       <div className="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 space-y-6">
         <div className="flex items-center justify-between pb-4 border-b border-slate-100">
           <div>
-            <h3 className="font-bold text-slate-900 text-base">Boona FM 92.9 Standard Rate Cards</h3>
+            <h3 className="font-bold text-slate-900 text-base">Boona FM 91.8 Standard Rate Cards</h3>
             <p className="text-xs text-slate-500">Commercial spot and Live Presenter Mention (LPM) base rates in UGX</p>
           </div>
           <button

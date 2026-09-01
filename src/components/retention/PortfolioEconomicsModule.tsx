@@ -193,7 +193,7 @@ export const PortfolioEconomicsModule: React.FC<PortfolioEconomicsModuleProps> =
         <div>
           <div className="flex items-center gap-2 text-indigo-800 font-semibold text-xs uppercase tracking-wider mb-1">
             <Award className="w-4 h-4 text-indigo-600" />
-            <span>Boona FM 92.9 Strategic Commercial Intelligence • Phase 13</span>
+            <span>Boona FM 91.8 Strategic Commercial Intelligence • Phase 13</span>
           </div>
           <h2 className="text-2xl font-bold text-slate-900">Customer Lifetime Value & Portfolio Economics</h2>
           <p className="text-sm text-slate-500 mt-0.5">

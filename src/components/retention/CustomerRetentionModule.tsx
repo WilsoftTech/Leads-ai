@@ -185,7 +185,7 @@ export const CustomerRetentionModule: React.FC<CustomerRetentionModuleProps> = (
         <div>
           <div className="flex items-center gap-2 text-emerald-800 font-semibold text-xs uppercase tracking-wider mb-1">
             <Repeat className="w-4 h-4 text-emerald-600" />
-            <span>Boona FM 92.9 Revenue Operations • Phase 12</span>
+            <span>Boona FM 91.8 Revenue Operations • Phase 12</span>
           </div>
           <h1 className="text-2xl font-bold text-slate-900">Customer Retention, Renewal & Account Expansion</h1>
           <p className="text-sm text-slate-500 mt-0.5">
@@ -480,7 +480,7 @@ export const CustomerRetentionModule: React.FC<CustomerRetentionModuleProps> = (
 
                       <a
                         href={`https://wa.me/256772100200?text=${encodeURIComponent(
-                          `Hello from 92.9 Boona FM! Touching base regarding the advertising campaign for ${item.companyName}.`
+                          `Hello from 91.8 Boona FM! Touching base regarding the advertising campaign for ${item.companyName}.`
                         )}`}
                         target="_blank"
                         rel="noreferrer"
@@ -965,7 +965,7 @@ export const CustomerRetentionModule: React.FC<CustomerRetentionModuleProps> = (
 
                 <a
                   href={`https://wa.me/256772100200?text=${encodeURIComponent(
-                    `Hello! Reaching out from 92.9 Boona FM regarding our upcoming quarterly broadcast review for ${selectedCustomer.companyName}.`
+                    `Hello! Reaching out from 91.8 Boona FM regarding our upcoming quarterly broadcast review for ${selectedCustomer.companyName}.`
                   )}`}
                   target="_blank"
                   rel="noreferrer"

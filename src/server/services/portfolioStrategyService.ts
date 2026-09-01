@@ -489,7 +489,7 @@ export function determineResourceAllocation(
       actionType: 'RENEWAL_PACKAGE_DELIVERY',
       targetRole: 'SALES_MANAGER',
       safetyLevel: 'SAFE_AUTOMATION',
-      description: `Prepare and dispatch 92.9 FM renewal package ahead of renewal milestone.`,
+      description: `Prepare and dispatch 91.8 FM renewal package ahead of renewal milestone.`,
     };
   }
 
@@ -957,7 +957,7 @@ export function generateGrowthLeversAnalysis(
       supportingEvidence: [
         `${territoryStrategies.filter((t) => t.strategicClassification === 'GROW' || t.strategicClassification === 'ACCELERATE').length} growth territories identified across Western Uganda.`,
       ],
-      recommendedPlaybook: 'Pitch multi-district transmitter coverage showing Boona FM 92.9 signal strength across Greater Ankole and Kigezi.',
+      recommendedPlaybook: 'Pitch multi-district transmitter coverage showing Boona FM 91.8 signal strength across Greater Ankole and Kigezi.',
     },
     {
       lever: 'PRODUCT_EXPANSION',

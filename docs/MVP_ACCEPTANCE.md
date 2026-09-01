@@ -72,3 +72,19 @@ The Boona Sales AI Minimum Viable Product must satisfy these 20 core acceptance 
 | **25** | **AI Sales Manager Brief** | Generates executive station brief in advisory-only mode (`isAdvisory: true`) with zero database mutations. | Enhanced (Offline fallback available) |
 | **26** | **RBAC Scoping & Security** | Sales reps access only assigned records; Sales Managers/Admins access station-wide analytics. | Yes (100%) |
 
+---
+
+## 4. Phase 16 Executive Command Center Acceptance Criteria
+
+| # | Acceptance Criterion | Test Action & Verification | Zero-AI Capable? |
+| :-: | :--- | :--- | :---: |
+| **27** | **Executive KPI Aggregation** | Consolidates actual revenue, quota, attainment, pipeline, and risk without duplication. | Yes (100%) |
+| **28** | **Deterministic Commercial Health** | Evaluates 7 weighted dimensions (0–100) with bounded classifications (`EXCELLENT` to `CRITICAL`). | Yes (100%) |
+| **29** | **Consolidated Risk Matrix** | Aggregates exposures across Pipeline, Renewals, Strategic Accounts, Initiatives, and Execution. | Yes (100%) |
+| **30** | **Prioritized Executive Actions** | Deduplicates and orders actions deterministically with safety classifications. | Yes (100%) |
+| **31** | **Immutable Snapshots** | Persists historical executive metrics and computes variance across periods. | Yes (100%) |
+| **32** | **Advisory Epistemic AI Brief** | Formulates grounded executive briefs tagged with `[FACT]`, `[OBSERVATION]`, `[INFERENCE]`, `[RECOMMENDATION]`. | Enhanced (Fallback available) |
+| **33** | **Strict Non-Mutation** | Zero mutation of underlying records during command center retrieval or AI generation. | Yes (100%) |
+| **34** | **Financial Invariants** | Authoritative won revenue strictly preserved; safe integer UGX arithmetic enforced throughout. | Yes (100%) |
+
+
