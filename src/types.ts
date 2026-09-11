@@ -573,6 +573,8 @@ export type ActiveTab =
   | 'command-center'
   | 'planning'
   | 'execution'
+  | 'performance'
+  | 'commercial-performance'
   | 'executive'
   | 'radar'
   | 'sales-queue'
@@ -4409,7 +4411,8 @@ export type ExecutionSafetyClassification =
   | 'INFORMATION_ONLY'
   | 'RECOMMENDATION'
   | 'SAFE_AUTOMATION'
-  | 'APPROVAL_REQUIRED';
+  | 'APPROVAL_REQUIRED'
+  | 'SAFE_TO_EXECUTE';
 
 export type ExecutionPriority =
   | 'URGENT'
@@ -4734,6 +4737,618 @@ export interface CommercialExecutionOverview {
   };
 }
 
+// ============================================================================
+// Phase 19: Commercial Performance Operating System & Continuous Optimization
+// ============================================================================
 
+export type PerformanceCycleStatus =
+  | 'OPEN'
+  | 'IN_REVIEW'
+  | 'DIAGNOSED'
+  | 'ACTION_REQUIRED'
+  | 'ACTION_IN_PROGRESS'
+  | 'VALIDATING'
+  | 'CLOSED'
+  | 'REOPENED';
 
+export type PerformanceCadence = 'DAILY' | 'WEEKLY' | 'MONTHLY' | 'QUARTERLY';
 
+export type ScorecardDimensionKey =
+  | 'revenueAttainment'
+  | 'pipelineCoverage'
+  | 'pipelineVelocity'
+  | 'forecastAccuracy'
+  | 'executionCompletion'
+  | 'followUpDiscipline'
+  | 'customerRetention'
+  | 'expansionPerformance'
+  | 'strategicAccountHealth'
+  | 'productMixHealth'
+  | 'territoryCoverage';
+
+export type PerformanceScoreGrade =
+  | 'EXCELLENT'
+  | 'GOOD'
+  | 'ADEQUATE'
+  | 'UNDERPERFORMING'
+  | 'CRITICAL'
+  | 'EXEMPLARY'
+  | 'HEALTHY'
+  | 'WATCH';
+export type PerformanceTrendDirection = 'IMPROVING' | 'STABLE' | 'DETERIORATING';
+
+export interface ScorecardDimensionMetric {
+  key: ScorecardDimensionKey;
+  name: string;
+  score: number; // [0, 100]
+  weight: number; // 0.0 - 1.0
+  weightedScore: number;
+  grade: PerformanceScoreGrade;
+  sourceModule: string;
+  rawMetrics: Record<string, number | string | boolean>;
+  description: string;
+}
+
+export interface CommercialPerformanceScorecard {
+  overallScore: number; // [0, 100]
+  overallPerformanceScore?: number;
+  grade: PerformanceScoreGrade;
+  trend: PerformanceTrendDirection;
+  dimensions: Record<ScorecardDimensionKey, ScorecardDimensionMetric>;
+  weights: Record<ScorecardDimensionKey, number>;
+  asOfDate: string;
+  period: string;
+  companyId: string;
+  realizedRevenueUGX?: number;
+  targetQuotaUGX?: number;
+  reconciliation?: {
+    crmWonRevenueUGX: number;
+    scorecardAttainmentRevenueUGX: number;
+    reconciliationDiscrepancyUGX: number;
+    isReconciled: boolean;
+  };
+}
+
+export type RootCauseClassification =
+  | 'LOW_PIPELINE'
+  | 'LOW_CONVERSION'
+  | 'LONG_SALES_CYCLE'
+  | 'FOLLOW_UP_FAILURE'
+  | 'PROPOSAL_STALL'
+  | 'NEGOTIATION_STALL'
+  | 'TERRITORY_UNDERPERFORMANCE'
+  | 'PRODUCT_UNDERPERFORMANCE'
+  | 'REP_CAPACITY'
+  | 'CUSTOMER_CHURN'
+  | 'RENEWAL_FAILURE'
+  | 'BUDGET_CONSTRAINT'
+  | 'FORECAST_ERROR'
+  | 'EXECUTION_GAP'
+  | 'STRATEGIC_INITIATIVE_BLOCKED';
+
+export interface RootCauseDiagnosis {
+  id: string;
+  classification: RootCauseClassification;
+  title: string;
+  targetEntityType: 'SALESPERSON' | 'TERRITORY' | 'PRODUCT' | 'ACCOUNT' | 'PIPELINE' | 'STATION';
+  targetEntityId: string;
+  targetEntityName: string;
+  severity: 'CRITICAL' | 'HIGH' | 'MEDIUM' | 'LOW';
+  confidence: number; // [0, 100]
+  financialImpactUGX: number;
+  evidence: string[];
+  sourceModule: string;
+  recommendedRemediation: string;
+  epistemicClassification: EpistemicClassification;
+  detectedAt: string;
+}
+
+export type CorrectiveActionPlanStatus =
+  | 'PROPOSED'
+  | 'ASSIGNED'
+  | 'IN_PROGRESS'
+  | 'COMPLETED'
+  | 'CANCELLED';
+
+export type InterventionEffectiveness =
+  | 'EFFECTIVE'
+  | 'HIGHLY_EFFECTIVE'
+  | 'PARTIALLY_EFFECTIVE'
+  | 'INEFFECTIVE'
+  | 'INCONCLUSIVE'
+  | 'INSUFFICIENT_DATA';
+
+export interface PerformanceCorrectiveAction {
+  id: string;
+  cycleId?: string;
+  companyId: string;
+  rootCauseId?: string;
+  sourceVarianceId?: string;
+  executionTaskId?: string;
+  title: string;
+  description: string;
+  ownerId: string;
+  ownerName: string;
+  priority: ExecutionPriority;
+  dueDate: string;
+  expectedImpactUGX: number;
+  financialExposureUGX: number;
+  safetyClassification: ExecutionSafetyClassification;
+  status: CorrectiveActionPlanStatus | 'PLANNED' | 'OPEN';
+  originatingModule: 'RADAR' | 'RETENTION' | 'STRATEGY' | 'EXECUTION' | 'FORECAST' | 'SALES_ANALYTICS';
+  interventionType: string;
+  baselineMetrics: Record<string, number | string>;
+  outcomeMetrics?: Record<string, number | string> | null;
+  actualOutcomeMetrics?: Record<string, any> | null;
+  effectiveness?: InterventionEffectiveness;
+  effectivenessResult: InterventionEffectiveness;
+  effectivenessNotes?: string;
+  completedAt?: string;
+  completedByUserId?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export type ManagementInterventionStatus = 'ACTIVE' | 'UNDER_REVIEW' | 'RESOLVED' | 'CLOSED';
+
+export interface ManagementIntervention {
+  id: string;
+  cycleId?: string;
+  companyId: string;
+  title: string;
+  reason: string;
+  justification: string;
+  managerId: string;
+  managerName: string;
+  targetEntityId: string;
+  targetEntityType: 'SALESPERSON' | 'TERRITORY' | 'PRODUCT' | 'ACCOUNT' | 'INITIATIVE' | 'STATION';
+  targetEntityName: string;
+  financialExposureUGX: number;
+  expectedOutcome: string;
+  startDate: string;
+  deadline: string;
+  status: ManagementInterventionStatus;
+  resultClassification: InterventionEffectiveness;
+  resolutionNotes?: string;
+  evidence: string[];
+  auditTrail: Array<{
+    actorId: string;
+    actorName: string;
+    action: string;
+    timestamp: string;
+    notes?: string;
+  }>;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface DailyCommercialControlRoom {
+  companyId: string;
+  asOfDate: string;
+  period: string;
+  remainingDaysInMonth?: number;
+  dailyRequiredRunRateUGX?: number;
+  revenue: {
+    actualRevenueUGX: number;
+    targetToDateUGX: number;
+    revenueGapUGX: number;
+    dailyRequiredRunRateUGX: number;
+    pacingPercent: number;
+    pacingStatus: CommitmentPacingStatus;
+  };
+  pipeline: {
+    activePipelineUGX: number;
+    weightedPipelineUGX: number;
+    pipelineCoverageRatio: number;
+    stalledOpportunitiesCount: number;
+    stalledOpportunitiesValueUGX: number;
+    overdueFollowUpsCount: number;
+  };
+  execution: {
+    tasksDueTodayCount: number;
+    overdueTasksCount: number;
+    completionRatePercent: number;
+    criticalExecutionBlockersCount: number;
+  };
+  retention: {
+    renewalsApproaching30DaysCount: number;
+    renewalsOverdueCount: number;
+    revenueAtRiskUGX: number;
+    expansionOpportunitiesCount: number;
+    expansionPipelineUGX: number;
+  };
+  strategic: {
+    blockedInitiativesCount: number;
+    criticalAccountsAtRiskCount: number;
+    executiveActionsCount: number;
+  };
+  forecast: {
+    currentForecastUGX: number;
+    quotaGapUGX: number;
+    forecastConfidenceScore: number;
+    forecastMovementUGX: number;
+    movementDirection: 'UP' | 'DOWN' | 'NEUTRAL';
+  };
+  topUrgentActions: PerformanceCorrectiveAction[];
+}
+
+export interface WeeklyBusinessReviewSummary {
+  id: string;
+  cycleId: string;
+  companyId: string;
+  period: string;
+  reviewType: 'WEEKLY_BUSINESS_REVIEW' | 'MONTHLY_REVIEW' | 'CADENCE_SYNC';
+  status: 'DRAFT' | 'IN_REVIEW' | 'FINALIZED';
+  reviewedByUserId?: string;
+  reviewedByName?: string;
+  reviewedByUserRole?: UserRole;
+  reviewedAt?: string;
+  revenuePerformance: {
+    weeklyProRataTargetUGX: number;
+    weeklyRealizedUGX: number;
+    weeklyAttainmentPercent: number;
+    weeklyGapUGX: number;
+    pacingStatus: CommitmentPacingStatus;
+  };
+  pipelineMovement: {
+    startPipelineUGX: number;
+    currentPipelineUGX: number;
+    deltaPipelineUGX: number;
+    newOpportunitiesCount: number;
+    stagedProgressionCount: number;
+  };
+  forecastMovement: {
+    previousForecastUGX: number;
+    currentForecastUGX: number;
+    movementUGX: number;
+    confidenceScore: number;
+  };
+  executionVelocity: {
+    tasksAssignedCount: number;
+    tasksCompletedCount: number;
+    velocityCompletionRate: number;
+    overdueBacklogCount: number;
+  };
+  keyWins: Array<{
+    opportunityId: string;
+    title: string;
+    clientName: string;
+    amountUGX: number;
+    repName: string;
+    closedAt: string;
+  }>;
+  keyLosses: Array<{
+    opportunityId: string;
+    title: string;
+    clientName: string;
+    amountUGX: number;
+    reason: string;
+    repName: string;
+  }>;
+  stalledDeals: Array<{
+    opportunityId: string;
+    title: string;
+    clientName: string;
+    amountUGX: number;
+    stage: string;
+    daysInStage: number;
+    recoveryAction: string;
+  }>;
+  renewalRisks: Array<{
+    accountId: string;
+    accountName: string;
+    exposureUGX: number;
+    riskLevel: string;
+    nextAction: string;
+  }>;
+  expansionWins: Array<{
+    accountId: string;
+    accountName: string;
+    addedValueUGX: number;
+    product: string;
+  }>;
+  territoryDeltas: Array<{
+    territory: string;
+    targetUGX: number;
+    quotaUGX?: number;
+    realizedUGX: number;
+    actualUGX?: number;
+    varianceUGX?: number;
+    attainmentPercent: number;
+    pacingStatus: string;
+  }>;
+  productDeltas: Array<{
+    product: string;
+    targetUGX: number;
+    quotaUGX?: number;
+    realizedUGX: number;
+    actualUGX?: number;
+    varianceUGX?: number;
+    attainmentPercent: number;
+    pipelineUGX: number;
+  }>;
+  repLeaderboard: Array<{
+    repId: string;
+    repName: string;
+    quotaUGX: number;
+    targetUGX?: number;
+    realizedUGX: number;
+    actualUGX?: number;
+    wonRevenueUGX?: number;
+    attainmentPercent: number;
+    executionScore: number;
+    pacingStatus: string;
+  }>;
+  strategicAccountHealth: Array<{
+    accountId: string;
+    accountName: string;
+    healthScore: number;
+    revenueUGX: number;
+    status: string;
+  }>;
+  unresolvedInterventions: Array<{
+    id: string;
+    title: string;
+    manager: string;
+    deadline: string;
+    exposureUGX: number;
+  }>;
+  notes?: string;
+  finalizedSnapshotId?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface ExecutiveAttentionItem {
+  id: string;
+  category:
+    | 'CRITICAL_REVENUE_GAP'
+    | 'FORECAST_FAILURE'
+    | 'HIGH_REVENUE_AT_RISK'
+    | 'STRATEGIC_ACCOUNT_RISK'
+    | 'RENEWAL_RISK'
+    | 'PIPELINE_COLLAPSE'
+    | 'TERRITORY_FAILURE'
+    | 'PRODUCT_DECLINE'
+    | 'EXECUTION_FAILURE'
+    | 'STRATEGIC_INITIATIVE_BLOCKED'
+    | 'CAPACITY_CONSTRAINT';
+  title: string;
+  severity: 'CRITICAL' | 'HIGH' | 'MEDIUM' | 'LOW';
+  financialImpactUGX: number;
+  urgency: 'IMMEDIATE' | 'THIS_WEEK' | 'THIS_MONTH';
+  dueAt: string;
+  targetEntityId: string;
+  targetEntityType: string;
+  targetEntityName: string;
+  evidence: string;
+  recommendedAction: string;
+  assignedOwner: string;
+  sourceModule: string;
+}
+
+export interface CommercialPerformanceHeatmap {
+  territories: Array<{
+    territory: string;
+    territoryName?: string;
+    targetUGX: number;
+    quotaUGX?: number;
+    realizedUGX: number;
+    remainingUGX: number;
+    varianceUGX: number;
+    pipelineUGX: number;
+    forecastUGX: number;
+    executionRatePercent: number;
+    pacingStatus: CommitmentPacingStatus;
+  }>;
+  products: Array<{
+    product: ProductServiceType | string;
+    productName: string;
+    targetUGX: number;
+    realizedUGX: number;
+    pipelineUGX: number;
+    conversionPercent: number;
+    growthPercent: number;
+    pacingStatus: CommitmentPacingStatus;
+  }>;
+  salespeople: Array<{
+    repId: string;
+    repName: string;
+    quotaUGX: number;
+    realizedUGX: number;
+    attainmentPercent: number;
+    pipelineUGX: number;
+    taskCompletionPercent: number;
+    forecastUGX: number;
+    pacingStatus: CommitmentPacingStatus;
+  }>;
+  strategicAccounts: Array<{
+    accountId: string;
+    accountName: string;
+    realizedUGX: number;
+    renewalRiskLevel: string;
+    expansionPotentialUGX: number;
+    clvUGX: number;
+    healthScore: number;
+    status: string;
+  }>;
+}
+
+export interface PerformanceAnomalySignal {
+  id: string;
+  anomalyType:
+    | 'SUDDEN_REVENUE_DROP'
+    | 'PIPELINE_COLLAPSE'
+    | 'CONVERSION_DEVIATION'
+    | 'SALES_CYCLE_SURGE'
+    | 'EXECUTION_BACKLOG_SPIKE'
+    | 'TERRITORY_STALL'
+    | 'PRODUCT_MIX_SHIFT'
+    | 'FORECAST_DIVERGENCE';
+  severity: 'CRITICAL' | 'HIGH' | 'MEDIUM' | 'LOW';
+  targetEntityId: string;
+  targetEntityType: string;
+  targetEntityName: string;
+  baselineValue: number;
+  observedValue: number;
+  deviationPercent: number;
+  thresholdPercent: number;
+  financialRelevanceUGX: number;
+  description: string;
+  recommendedRemediation: string;
+  detectedAt: string;
+  acknowledged: boolean;
+}
+
+export interface ForecastFeedbackSignal {
+  companyId?: string;
+  period: string;
+  historicalForecastUGX: number;
+  actualRealizedUGX: number;
+  forecastUGX?: number;
+  realizedWonUGX?: number;
+  varianceUGX?: number;
+  forecastDeviationPercent: number;
+  direction: 'OVERESTIMATED' | 'UNDERESTIMATED' | 'ACCURATE';
+  pipelineConversionDeviation: number;
+  salesCycleDeviationDays: number;
+  recommendedForecastCalibrationFactor: number;
+  notes: string;
+}
+
+export interface PlanAmendmentRecommendation {
+  planId?: string;
+  isAmendmentRecommended?: boolean;
+  recommendationType:
+    | 'NO_CHANGE'
+    | 'MONITOR'
+    | 'OPERATIONAL_CORRECTION'
+    | 'PLAN_AMENDMENT'
+    | 'BUDGET_REALLOCATION'
+    | 'TARGET_REALLOCATION'
+    | 'TERRITORY_INTERVENTION'
+    | 'PRODUCT_STRATEGY_ADJUSTMENT';
+  confidence: number;
+  rationale: string;
+  proposedModifications: string[];
+  financialImpactUGX: number;
+  requiresApproval: boolean;
+  isAdvisoryOnly: true;
+}
+
+export interface AIPerformanceAdvisorBrief {
+  companyId: string;
+  period: string;
+  executivePerformanceSummary: string;
+  executiveSummary?: string;
+  summary?: string;
+  advisoryDisclaimer?: string;
+  scorecardDiagnosis?: string;
+  rootCauseSyntheses: Array<{
+    classification: string;
+    entity: string;
+    impactUGX: number;
+    evidence: string;
+  }>;
+  rootCauseAnalysis?: Array<{
+    classification: string;
+    entity: string;
+    impactUGX: number;
+    evidence: string;
+  }>;
+  priorityInterventions: Array<{
+    title: string;
+    owner: string;
+    deadline: string;
+    impactUGX: number;
+    urgency: string;
+  }>;
+  wbrHighlights: string;
+  forecastAndPlanGuidance: string;
+  claims: Array<{
+    tag: string;
+    type: EpistemicClassification;
+    statement: string;
+    groundingEvidence?: string;
+  }>;
+  keyFindings?: Array<{
+    epistemicStatus: string;
+    statement?: string;
+    text?: string;
+    groundedEvidence?: string[];
+  }>;
+  recommendedActions?: Array<{
+    epistemicStatus: string;
+    title?: string;
+    action?: string;
+  }>;
+  isAdvisory: true;
+  isAdvisoryOnly?: boolean;
+  isGrounded: true;
+  confidence: number;
+  insufficientEvidence: boolean;
+  generatedAt: string;
+}
+
+export interface CommercialPerformanceCycleRecord {
+  id: string;
+  companyId: string;
+  cadence: PerformanceCadence;
+  period: string;
+  startDate: string;
+  endDate: string;
+  status: PerformanceCycleStatus;
+  ownerId: string;
+  ownerName: string;
+  overallScore: number;
+  targetRevenueUGX: number;
+  realizedRevenueUGX: number;
+  remainingUGX: number;
+  gapUGX: number;
+  forecastRevenueUGX: number;
+  pipelineCoverageRatio: number;
+  executionCompletionRate: number;
+  version: number;
+  metadata?: Record<string, any>;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CommercialPerformanceOverview {
+  companyId: string;
+  period: string;
+  cadence: PerformanceCadence;
+  asOfDate: string;
+  activeCycle: CommercialPerformanceCycleRecord | null;
+  currentCycle?: CommercialPerformanceCycleRecord | null;
+  allCycles: CommercialPerformanceCycleRecord[];
+  scorecard: CommercialPerformanceScorecard;
+  dailyControlRoom: DailyCommercialControlRoom;
+  weeklyBusinessReview: WeeklyBusinessReviewSummary | null;
+  weeklyReview?: WeeklyBusinessReviewSummary | null;
+  rootCauses: RootCauseDiagnosis[];
+  correctiveActions: PerformanceCorrectiveAction[];
+  interventions: ManagementIntervention[];
+  executiveAttentionQueue: ExecutiveAttentionItem[];
+  heatmap: CommercialPerformanceHeatmap;
+  anomalies: PerformanceAnomalySignal[];
+  forecastFeedback: ForecastFeedbackSignal;
+  amendmentRecommendation: PlanAmendmentRecommendation;
+  planAmendmentRecommendation?: PlanAmendmentRecommendation;
+  aiBrief?: AIPerformanceAdvisorBrief;
+  advisorBrief?: AIPerformanceAdvisorBrief;
+  roleScopedData: {
+    userRole: UserRole;
+    userId: string;
+    myScore: number;
+    myAttainmentPercent: number;
+    myActiveActionsCount: number;
+    myInterventionsCount: number;
+  };
+  financialInvariants: {
+    authoritativeWonRevenueUGX: number;
+    performanceRealizedRevenueUGX: number;
+    isFinancialInvariantPreserved: boolean;
+    discrepancyUGX: number;
+  };
+}

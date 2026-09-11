@@ -19,7 +19,8 @@ import {
   TrendingUp,
   ShieldCheck,
   Target,
-  Zap
+  Zap,
+  Gauge
 } from 'lucide-react';
 import { ActiveTab } from '../../types';
 
@@ -139,6 +140,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
       icon: Zap,
       badge: 'Phase 18',
       badgeColor: 'bg-orange-600 text-white'
+    },
+    { 
+      id: 'performance' as ActiveTab, 
+      label: 'Commercial Performance', 
+      icon: Gauge,
+      badge: 'Phase 19',
+      badgeColor: 'bg-blue-600 text-white'
     },
     { id: 'settings' as ActiveTab, label: 'Settings & Rates', icon: Settings },
 

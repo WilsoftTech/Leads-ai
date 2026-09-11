@@ -48,6 +48,7 @@ import { CommercialStrategyModule } from './components/strategy/CommercialStrate
 import { ExecutiveCommandCenterModule } from './components/commandCenter/ExecutiveCommandCenterModule';
 import { CommercialPlanningModule } from './components/planning/CommercialPlanningModule';
 import { CommercialExecutionModule } from './components/execution/CommercialExecutionModule';
+import { PerformanceDashboard } from './components/performance/PerformanceDashboard';
 import { ModulePlaceholder } from './components/placeholders/ModulePlaceholder';
 
 import { AuthView } from './components/auth/AuthView';
@@ -1079,6 +1080,14 @@ export default function App() {
             {activeTab === 'execution' && (
               <CommercialExecutionModule
                 currentUser={currentUser}
+              />
+            )}
+
+            {activeTab === 'performance' && (
+              <PerformanceDashboard
+                userRole={currentUser.role}
+                userName={currentUser.name}
+                userId={currentUser.id}
               />
             )}
 

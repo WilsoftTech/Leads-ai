@@ -20,6 +20,7 @@ import { strategyRouter } from './routes/strategy.router';
 import { commandCenterRouter } from './routes/commandCenter.router';
 import { planningRouter } from './routes/planning.router';
 import { executionRouter } from './routes/execution.router';
+import { performanceRouter } from './routes/performance.router';
 import { authMiddleware } from './auth/authMiddleware';
 
 export function createExpressApp(): Express {
@@ -57,6 +58,8 @@ export function createExpressApp(): Express {
   app.use('/api/commercial-planning', planningRouter);
   app.use('/api/execution', executionRouter);
   app.use('/api/commercial-execution', executionRouter);
+  app.use('/api/performance', performanceRouter);
+  app.use('/api/commercial-performance', performanceRouter);
 
 
   // Catch unhandled API routes with clean JSON error
